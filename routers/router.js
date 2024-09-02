@@ -1,0 +1,23 @@
+const path = require("path");
+const express = require("express");
+const router = express.Router();
+
+
+router.get("/productBacklog", (req, res) => {
+    res.render("productBacklog.html");
+});
+
+router.get("/sprintBacklog", (req, res) => {
+    res.render("sprintBacklog.html");
+});
+
+router.get("/sprintBoard", (req, res) => {
+    res.render("sprintBoard.html");
+});
+
+router.get("/admin", (req, res) => {
+    res.render("admin.html");
+});
+
+
+module.exports = router;
