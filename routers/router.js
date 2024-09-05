@@ -19,5 +19,9 @@ router.get("/admin", (req, res) => {
     res.render("admin.html");
 });
 
+router.get("/recycleBin", (req, res) => {
+    res.render("recycleBin.html");
+});
+
 
 module.exports = router;
