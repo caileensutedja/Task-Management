@@ -1,9 +1,7 @@
 body {
-<<<<<<< HEAD
-    background-color: #ffd9e3;
-=======
-    background-color: #FFD1E2;
->>>>>>> 3bbf88978a938cc9c6beb6a8d879a5f486b6b47f
+    background-color: #ffe5ec;
+    margin: 0px 30px;
+    padding-top: 70px;
 }
 
 a {
@@ -16,6 +14,64 @@ a {
 a:hover {
     text-decoration: underline;
 }
+
+/* Top navigation bar */
+.topnav {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.617);
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #ddd; /* Add this line to create a border at the bottom */
+    width: 100%; /* Make the navbar full width */
+    height: 70px;
+    position: fixed; /* Fix the navbar to the top */
+    top: 0;
+    z-index: 1000;
+}
+
+.topnav .left-section {
+    display: block;
+    flex: 1;
+}
+
+.topnav .left-section img{
+    width: 4%;
+    padding-right: 0;
+}
+
+.topnav .middle-section {
+    text-align: center;
+    flex: 2;
+}
+
+.topnav .right-section {
+    text-align: right;
+    flex: 1;
+}
+
+.topnav .right-section .login-button {
+    background-color: #202120; 
+    color: white;
+    border: none;
+    padding: 10px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.topnav a {
+    float: none; /* Ensure links in the middle section are not floated */
+    font-size: 20px;
+    color: rgb(24, 24, 24);
+    padding: 10px 10px;
+    text-decoration: None;
+}
+
+.topnav button {
+    color: white;
+}
+
 
 .container {
     text-align: center;

@@ -23,5 +23,9 @@ router.get("/recycleBin", (req, res) => {
     res.render("recycleBin.html");
 });
 
+router.get("/addTask", (req, res) => {
+    res.render("addTask.html");
+});
+
 
 module.exports = router;
