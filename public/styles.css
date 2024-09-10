@@ -1,5 +1,6 @@
 body {
     background-color: #FFD1E2;
+    margin: 30px 50px;
 }
 
 /* Top navigation bar */
@@ -61,7 +62,16 @@ body {
 
 .topnav .container {
     text-align: center;
-    padding: 20px;
+    padding: 30px;
+    margin-top: 80px;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.4); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
+    margin-top: 80px;
 }
 
 .menu-container {
@@ -99,15 +109,11 @@ body {
     margin-top: 20px;
 }
 
-.container {
-    background-color: rgba(255, 255, 255, 0.4); 
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
-}
+
 
 h1 {
     color: #333;
+    margin-top: 30px;
 }
 
 .list-group-item {
@@ -128,6 +134,7 @@ img {
     max-width: 100px;
     margin-bottom: 20px;
 }
+
 .add_button{
     text-align: right;
     font-family: IBM Plex Sans Hebrew;
