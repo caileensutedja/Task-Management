@@ -31,8 +31,8 @@ router.get("/login", (req, res) => {
     res.render("login.html");
 });
 
-router.get("/login", (req, res) => {
-    res.render("login.html");
+router.get("/signup", (req, res) => {
+    res.render("signup.html");
 });
 
 
