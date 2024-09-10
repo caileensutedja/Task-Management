@@ -2,6 +2,68 @@ body {
     background-color: #FFD1E2;
 }
 
+/* Top navigation bar */
+.topnav {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.617);
+    padding: 10px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #ddd; /* Add this line to create a border at the bottom */
+    width: 100%; /* Make the navbar full width */
+    height: 70px;
+    position: fixed; /* Fix the navbar to the top */
+    top: 0;
+    z-index: 1000;
+}
+
+.topnav .left-section {
+    display: block;
+    flex: 1;
+}
+
+.topnav .left-section img{
+    width: 4%;
+    padding-right: 0;
+}
+
+.topnav .middle-section {
+    text-align: center;
+    flex: 2;
+}
+
+.topnav .right-section {
+    text-align: right;
+    flex: 1;
+}
+
+.topnav .right-section .login-button {
+    background-color: #202120; 
+    color: white;
+    border: none;
+    padding: 10px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.topnav a {
+    float: none; /* Ensure links in the middle section are not floated */
+    font-size: 20px;
+    color: rgb(24, 24, 24);
+    padding: 10px 10px;
+    text-decoration: None;
+}
+
+.topnav button {
+    color: white;
+}
+
+.topnav .container {
+    text-align: center;
+    padding: 20px;
+}
+
 .menu-container {
     max-width: 800px;
     margin: 0 auto;
@@ -9,6 +71,15 @@ body {
     background-color: #ffffff;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+
+.title {
+    margin-top: 100px;
+    font-size: 55px;
+    text-align: center;
+    font-weight: bolder;
+    font-family: IBM Plex Sans Hebrew; 
+}
+
 
 .header {
     text-align: center;
@@ -73,6 +144,20 @@ img {
 .task-card:hover {
     transform: translateY(-5px);
 }
+
+.task_box {
+    font-size: 25px;
+    font-family: IBM Plex Sans Hebrew; 
+    border-radius: 10px;
+    border: 1px solid;
+    box-sizing: border-box;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    text-align: left;
+}
+
 
 /* login and admin css */
 #login-box {
