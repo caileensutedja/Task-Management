@@ -1,5 +1,6 @@
 body {
     background-color: #FFD1E2;
+    margin: 30px 50px;
 }
 
 /* Top navigation bar */
@@ -61,7 +62,16 @@ body {
 
 .topnav .container {
     text-align: center;
-    padding: 20px;
+    padding: 30px;
+    margin-top: 80px;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.4); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
+    margin-top: 80px;
 }
 
 .menu-container {
@@ -99,15 +109,11 @@ body {
     margin-top: 20px;
 }
 
-.container {
-    background-color: rgba(255, 255, 255, 0.4); 
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
-}
+
 
 h1 {
     color: #333;
+    margin-top: 30px;
 }
 
 .list-group-item {
@@ -128,6 +134,7 @@ img {
     max-width: 100px;
     margin-bottom: 20px;
 }
+
 .add_button{
     text-align: right;
     font-family: IBM Plex Sans Hebrew;
@@ -171,68 +178,55 @@ img {
     margin: 0;
 }
 
-#team-member-outline {
-    border-radius: 15px;
-    background-color: #EEB5DB;
-    margin-top: 23px;
-    margin-left: 10px;
-    width: 900px;
-    padding: 15px;
-}
-
-#team-member-table, th, td {
-    padding-left: 35px;
-    width: 800px;
-}
-
-#new-team-member-details-form {
-    position:fixed;
-    right:10px;
-    top:70px;
-}
-
-#new-team-member-details-form {
-    border-radius: 15px;
+.admin-containers {
+    display: flex; /* Enables Flexbox */
+    gap: 20px; /* Space between the two containers */
+    justify-content: space-between; /* Space out the containers */
     padding: 20px;
-    margin-right: 10px;
-    width: 600px;
-    background-color: #EEB5DB;
 }
-#login-box {
-    position:relative;
-    left: 40%;
-    border-radius: 15px;
-    background-color: #EEB5DB;
-    width: 320px;
-    height: 220px;
+
+.team-members, .new-team-member {
+    background-color: rgba(255, 255, 255, 0.4);
     padding: 20px;
-    margin: 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 50%;
 }
 
-#team-member-outline {
-    border-radius: 15px;
-    background-color: #EEB5DB;
-    margin-top: 23px;
-    margin-left: 10px;
-    width: 900px;
-    padding: 15px;
+table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-#team-member-table, th, td {
-    padding-left: 35px;
-    width: 800px;
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
 }
 
-#new-team-member-details-form {
-    position:fixed;
-    right:10px;
-    top:70px;
+button {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-#new-team-member-details-form {
-    border-radius: 15px;
-    padding: 20px;
-    margin-right: 10px;
-    width: 600px;
-    background-color: #EEB5DB;
+form input {
+    width: calc(100% - 30px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+form button {
+    display: block;
+    margin: 10px auto;
+    background-color: #000;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }

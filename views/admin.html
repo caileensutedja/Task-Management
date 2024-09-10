@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="/styles.css">          
 </head>            
 
-
 <body>
     <!--Navigation Bar-->
     <div class="navbar fixed-top topnav">
@@ -30,64 +29,59 @@
     </div>
 
     <!--Content here-->
-    <h1 style="text-align: center;">Admin Page</h1>
-    <div id="team-member-outline">
-        <h3 style="margin-left: 10px;">Team Members</h3>
-        <table id="team-member-table">
-            <tc>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Username</th>
-                <th>Email</th>
-            </tr>
-            <tr>
-                <td>First Name</td>
-                <td>Last Name</td>
-                <td>Username</td>
-                <td>Email</td>
-                <td><button style="border-radius: 10px;">reset password</button></td>
-            </tr>
-            <tr>
-                <td>First Name</td>
-                <td>Last Name</td>
-                <td>Username</td>
-                <td>Email</td>
-                <td><button style="border-radius: 10px;">reset password</button></td>
-            </tr>
-            <tr>
-                <td>First Name</td>
-                <td>Last Name</td>
-                <td>Username</td>
-                <td>Email</td>
-                <td><button style="border-radius: 10px;">reset password</button></td>
-            </tr>
-            <tr>
-                <td>First Name</td>
-                <td>Last Name</td>
-                <td>Username</td>
-                <td>Email</td>
-                <td><button style="border-radius: 10px;">reset password</button></td>
-            </tr>
-    </div>
-    </table> 
+    <h1 class="title">Admin</h1>
 
-    <div id="new-team-member-outline">
-    <form id="new-team-member-details-form">
-        <h3>New team member details</h3>
-        <label for="fname">first name</label><br>
-        <input type="text" id="fname" name="fname" style="width: 300px;"><br>
-        <label for="mname">middle name (optional)</label><br>
-        <input type="text" id="mname" name="mname" style="width: 300px;"><br>
-        <label for="lname">last name</label><br>
-        <input type="text" id="lname" name="lname" style="width: 300px;"><br>
-        <label for="member-email">middle name (optional)</label><br>
-        <input type="text" id="member-email" name="member-email" style="width: 300px;"><br>
-        <label for="uname">Username</label><br>
-        <input type="text" id="uname" name="uname" style="width: 300px;"><br>
-        <label for="password">Password</label><br>
-        <input type="text" id="pword" name="pword" style="width: 300px;"><br><br>
-        <div style="text-align: right;"><input type="button" value="+ Add team member" style="border-radius: 10px;"></div>
-        </form>
-    </form>
+    <div class="admin-containers">
+
+        <!-- Team Members Section -->
+        <div class="team-members">
+            <h2>Team Members</h2>
+            <table>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>First Name</td>
+                    <td>Last Name</td>
+                    <td>Username</td>
+                    <td>Email</td>
+                    <td><button>Reset Password</button></td>
+                </tr>
+                <tr>
+                    <td>First Name</td>
+                    <td>Last Name</td>
+                    <td>Username</td>
+                    <td>Email</td>
+                    <td><button>Reset Password</button></td>
+                </tr>
+                <tr>
+                    <td>First Name</td>
+                    <td>Last Name</td>
+                    <td>Username</td>
+                    <td>Email</td>
+                    <td><button>Reset Password</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- New Team Member Form -->
+        <div class="new-team-member">
+            <h2>New Team Member Details</h2>
+            <form>
+                <input type="text" placeholder="First Name">
+                <input type="text" placeholder="Middle Name (optional)">
+                <input type="text" placeholder="Last Name">
+                <input type="email" placeholder="Email">
+                <input type="text" placeholder="Username">
+                <input type="password" placeholder="Password">
+                <button type="submit">+ Add New Team Member</button>
+            </form>
+        </div>
+
     </div>
+
 </body>
