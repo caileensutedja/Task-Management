@@ -27,5 +27,9 @@ router.get("/addTask", (req, res) => {
     res.render("addTask.html");
 });
 
+router.get("/login", (req, res) => {
+    res.render("login.html");
+});
+
 
 module.exports = router;
