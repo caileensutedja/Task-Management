@@ -164,6 +164,23 @@ img {
     position: relative;
     text-align: left;
 }
+/* product backlog css*/
+.sub_title {
+    font-family: IBM Plex Sans Hebrew;
+    font-size: 25px;
+    padding: 10px
+}
+.sub-title-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+.add_button{
+    text-align: right;
+    font-family: IBM Plex Sans Hebrew;
+    font-size: 25px;
+    padding: 10px
+}
+
 
 
 /* login and admin css */
