@@ -1,114 +1,61 @@
 body {
-    background-color: #ffe5ec;
-    margin: 0px 30px;
-    padding-top: 70px;
+    background-color: #FFD1E2;
 }
 
-a {
-    color: #005c12;
-    text-decoration: none;
+.menu-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 3rem;
+    color: #333;
+    margin: 20px 0;
+}
+
+.header img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 50%;
+    margin-top: 20px;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.4); 
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Optional shadow */
+}
+
+h1 {
+    color: #333;
+}
+
+.list-group-item {
+    font-size: 1.25rem;
+    padding: 10px 20px;
+    background-color: #f8f9fa; /* Light background for the buttons */
     margin-bottom: 10px;
     font-size: 20px;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-/* Top navigation bar */
-.topnav {
-    display: flex;
-    align-items: center;
-    background-color: rgba(255, 255, 255, 0.617);
-    padding: 10px 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border-bottom: 1px solid #ddd; /* Add this line to create a border at the bottom */
-    width: 100%; /* Make the navbar full width */
-    height: 70px;
-    position: fixed; /* Fix the navbar to the top */
-    top: 0;
-    z-index: 1000;
-}
-
-.topnav .left-section {
-    display: block;
-    flex: 1;
-}
-
-.topnav .left-section img{
-    width: 4%;
-    padding-right: 0;
-}
-
-.topnav .middle-section {
-    text-align: center;
-    flex: 2;
-}
-
-.topnav .right-section {
-    text-align: right;
-    flex: 1;
-}
-
-.topnav .right-section .login-button {
-    background-color: #202120; 
-    color: white;
-    border: none;
-    padding: 10px 10px;
-    cursor: pointer;
-    font-size: 12px;
+    border: 1px solid #ddd;
     border-radius: 5px;
 }
 
-.topnav a {
-    float: none; /* Ensure links in the middle section are not floated */
-    font-size: 20px;
-    color: rgb(24, 24, 24);
-    padding: 10px 10px;
-    text-decoration: None;
+.list-group-item:hover {
+    background-color: #e2e6ea; /* Darken on hover */
 }
 
-.topnav button {
-    color: white;
-}
-
-
-.container {
-    text-align: center;
-    padding: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 40px; /* Add padding to prevent cards from touching the edges */
-}
-
-
-.title {
-    font-size: 55px;
-    text-align: center;
-    font-weight: bolder;
-    font-family: IBM Plex Sans Hebrew; 
-}
-
-.task_box {
-    font-size: 25px;
-    font-family: IBM Plex Sans Hebrew; 
-    border-radius: 10px;
-    border: 1px solid;
-    box-sizing: border-box;
-    background-color: #fff;
-    padding: 20px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    position: relative;
-    text-align: left;
-}
-.sub_title {
-    font-family: IBM Plex Sans Hebrew;
-    font-size: 25px;
-    padding: 10px
-}
-.sub-title-grid{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+img {
+    max-width: 100px;
+    margin-bottom: 20px;
 }
 .add_button{
     text-align: right;
