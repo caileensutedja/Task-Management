@@ -329,3 +329,9 @@ form button {
 .login-link a:hover {
     text-decoration: underline;
 }
+
+/* sprint board */
+.sprint-task-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; }
