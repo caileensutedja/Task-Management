@@ -151,18 +151,51 @@ img {
     transform: translateY(-5px);
 }
 
-.task_box {
+/* .table {
     font-size: 25px;
     font-family: IBM Plex Sans Hebrew; 
-    border-radius: 10px;
     border: 1px solid;
+    border-radius: 10px;
     box-sizing: border-box;
     background-color: #fff;
     padding: 20px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
     position: relative;
     text-align: left;
+
+    justify-content: space-between; 
+
+} */
+
+/* Style for the table box */
+.task-box {
+    width: 100%; /* Adjust width if needed */
+    margin-bottom: 20px; /* Space between tables */
+    /* border: 2px solid black;  */
+    border-radius: 20px; 
+    background-color: #f8f9fa; /* Light gray background */
+    padding: 15px; /* Padding inside the table */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for a 3D effect */
 }
+
+/* Add spacing and formatting for table cells */
+.task-box th, .task-box td {
+    padding: 10px 15px; /* Padding inside cells */
+    text-align: left; /* Align text to the left */
+}
+
+.task-box th {
+    width: 30%;
+    font-weight: bold;
+    background-color: f8f9fa; /* Blue background for headers */
+    color: #ff86b3; /* White text for headers */
+}
+
+.task-box tr {
+    border-bottom: none;
+}
+
+
 /* product backlog css*/
 .sub_title {
     font-family: IBM Plex Sans Hebrew;

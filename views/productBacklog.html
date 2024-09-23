@@ -55,50 +55,33 @@
 
     </div>
 
-
-
     <div class="task-grid">
-        <div class="task_box"> 
-            <span>Task:</span><br>
-            <span>Tag:</span><br>
-            <span>Story Points:</span><br>
-            <span>Priority:</span>
 
-        </div>
-        <div class="task_box"> 
-            <span>Task:</span><br>
-            <span>Tag:</span><br>
-            <span>Story Points:</span><br>
-            <span>Priority:</span>
+        <% for(let i=0;i<tasks.length;i++){ %>
 
-        </div>
-        <div class="task_box"> 
-            <span>Task:</span><br>
-            <span>Tag:</span><br>
-            <span>Story Points:</span><br>
-            <span>Priority:</span>
+            <table class="task-box">
 
-        </div>
-        <div class="task_box"> 
-            <span>Task:</span><br>
-            <span>Tag:</span><br>
-            <span>Story Points:</span><br>
-            <span>Priority:</span>
+                <tr>
+                    <th>Task</th>
+                    <td><%= tasks[i].taskName %></td>
+                    
+                </tr>
+                <tr>
+                    <th>Tag</th>
+                    <td><%= tasks[i].taskType %></td>
+                <tr>
+                    <th>Story Points</th>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <th>Priority</th>
+                    <td><%= tasks[i].priority %></td>
+                </tr>
 
-        </div>
-        <div class="task_box"> 
-            <span>Task:</span><br>
-            <span>Tag:</span><br>
-            <span>Story Points:</span><br>
-            <span>Priority:</span>
+            </table>
+    
+        <% } %>
 
-        </div>
-        <div class="task_box"> 
-            <span>Task:</span><br>
-            <span>Tag:</span><br>
-            <span>Story Points:</span><br>
-            <span>Priority:</span>
-
-        </div>
     </div>
+
 </body>

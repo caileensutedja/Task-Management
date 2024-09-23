@@ -1,10 +1,14 @@
 const path = require("path");
 const express = require("express");
 const router = express.Router();
+const Task = require("../model/task")
+
+// local task database
+let tasksDB = []
 
 
 router.get("/productBacklog", (req, res) => {
-    res.render("productBacklog.html");
+    res.render("productBacklog.html", { tasks: tasksDB });
 });
 
 router.get("/sprintBacklog", (req, res) => {
@@ -23,10 +27,6 @@ router.get("/recycleBin", (req, res) => {
     res.render("recycleBin.html");
 });
 
-router.get("/addTask", (req, res) => {
-    res.render("addTask.html");
-});
-
 router.get("/editTask", (req, res) => {
     res.render("editTask.html");
 });
@@ -38,6 +38,30 @@ router.get("/login", (req, res) => {
 router.get("/signup", (req, res) => {
     res.render("signup.html");
 });
+
+/* add task */
+router.get("/addTask", (req, res) => {
+    res.render("addTask.html");
+});
+
+router.post('/addTask', function (req, res) {
+    let reqBody = req.body;
+
+	let newTask = new Task(
+        reqBody.taskName, 
+        reqBody.taskType, 
+        reqBody.priority, 
+        reqBody.assignMember, 
+        reqBody.description, 
+        reqBody.status);
+    
+    tasksDB.push(newTask);
+
+    console.log(tasksDB);
+
+	res.redirect("/");
+})
+
 
 
 module.exports = router;
