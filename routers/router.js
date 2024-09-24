@@ -5,7 +5,7 @@ const Task = require("../model/task")
 
 // local task database
 let tasksDB = []
-
+let members = []
 
 router.get("/productBacklog", (req, res) => {
     res.render("productBacklog.html", { tasks: tasksDB });
@@ -37,6 +37,10 @@ router.get("/login", (req, res) => {
 
 router.get("/signup", (req, res) => {
     res.render("signup.html");
+});
+
+router.get("/manageMembers", (req, res) => {
+    res.render("manageMembers.html");
 });
 
 /* add task */
@@ -74,7 +78,27 @@ router.get("/delete-event", function (req, res) {
 	res.redirect("/productBacklog");
 });
 
+// Route to get the current list of members
+router.get("/members", (req, res) => {
+    res.json(members); // members as JSON data
+});
 
+// Add members
+router.post("/add-member", (req, res) => {
+    const newMemberName = req.body.name;
+    const newMember = {
+        id: members.length + 1, 
+        name: newMemberName
+    };
+    members.push(newMember); 
+    res.redirect("/manageMembers"); 
+});
 
+//Remove Members
+router.get("/remove-member", (req, res) => {
+    const memberId = parseInt(req.query.id);
+    members = members.filter(member => member.id !== memberId);
+    res.redirect("/manageMembers");
+});
 
 module.exports = router;
