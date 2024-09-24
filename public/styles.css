@@ -151,29 +151,47 @@ img {
     transform: translateY(-5px);
 }
 
-/* Style for the table box */
 .task-box {
-    width: 100%; /* Adjust width if needed */
-    margin-bottom: 20px; /* Space between tables */
+    width: 100%; 
+    margin-bottom: 20px; 
     border-radius: 20px; 
-    background-color: #f8f9fa; /* Light gray background */
-    padding: 15px; /* Padding inside the table */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for a 3D effect */
+    background-color: #f8f9fa; 
+    padding: 15px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     border-style: none;
 }
 
-/* Add spacing and formatting for table cells */
 .task-box th, .task-box td {
     border: none;
-    padding: 10px 15px; /* Padding inside cells */
-    text-align: left; /* Align text to the left */
+    padding: 10px 15px; 
 }
 
 .task-box th {
     width: 30%;
     font-weight: bold;
-    background-color: f8f9fa; /* Blue background for headers */
-    color: #ff86b3; /* White text for headers */
+    background-color: f8f9fa;
+    color: #ff86b3; 
+}
+
+.task-box .delete-button {
+    text-align: right;
+    justify-content: right;
+}
+
+.delete-btn {
+    background-color: transparent; 
+    border: none; 
+    cursor: pointer; 
+    padding: 0;
+}
+
+.delete-btn i {
+    color: black; 
+    font-size: 1.2em; 
+}
+
+.delete-btn:hover i {
+    color: red; 
 }
 
 /* product backlog css*/

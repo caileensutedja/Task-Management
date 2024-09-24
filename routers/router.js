@@ -67,11 +67,13 @@ router.post('/addTask', function (req, res) {
 	res.redirect("/productBacklog");
 })
 
-router.get("/delete-event", function (req, res) {
-    let eventId = req.query.eventId;
-    for (let i = 0; i < db.length; i++) {
-		if (db[i].id === eventId) {
-			db.splice(i, 1);
+router.post("/deleteTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to delete:', taskName);
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+			tasksDB.splice(i, 1);
 			break;
 		}
     }
