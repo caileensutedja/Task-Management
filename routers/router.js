@@ -5,6 +5,7 @@ const Task = require("../model/task")
 
 // local task database
 let tasksDB = []
+let deletedTasksDB = []
 let members = []
 
 router.get("/productBacklog", (req, res) => {
@@ -24,7 +25,7 @@ router.get("/admin", (req, res) => {
 });
 
 router.get("/recycleBin", (req, res) => {
-    res.render("recycleBin.html");
+    res.render("recycleBin.html", { tasks: deletedTasksDB });
 });
 
 router.get("/editTask", (req, res) => {
@@ -73,11 +74,25 @@ router.post("/deleteTask", function (req, res) {
 
     for (let i = 0; i < tasksDB.length; i++) {
 		if (tasksDB[i].taskName === taskName) {
+            deletedTasksDB.push(tasksDB[i])
 			tasksDB.splice(i, 1);
 			break;
 		}
     }
 	res.redirect("/productBacklog");
+});
+
+router.post("/removeDeletedTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to delete forever:', taskName);
+
+    for (let i = 0; i < deletedTasksDB.length; i++) {
+		if (deletedTasksDB[i].taskName === taskName) {
+			deletedTasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/recycleBin");
 });
 
 // Route to get the current list of members
