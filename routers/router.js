@@ -59,8 +59,20 @@ router.post('/addTask', function (req, res) {
 
     console.log(tasksDB);
 
-	res.redirect("/");
+	res.redirect("/productBacklog");
 })
+
+router.get("/delete-event", function (req, res) {
+    let eventId = req.query.eventId;
+    for (let i = 0; i < db.length; i++) {
+		if (db[i].id === eventId) {
+			db.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/productBacklog");
+});
+
 
 
 
