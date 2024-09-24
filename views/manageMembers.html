@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Team Members</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="/styles.css">   
+    
+</head>            
+
+<body>
+    <!--Navigation Bar-->
+    <div class="navbar fixed-top topnav">
+        <div class="left-section">
+            <a href="/">
+                <span>CodeBusters</span>
+            </a>
+        </div>
+        <div class="middle-section">
+            <a href="productBacklog">Product Backlog</a>
+            <a href="sprintBacklog">Sprint Backlog</a>
+            <a href="addTask">Add Task</a>
+            <a href="recycleBin">Recycle Bin</a>
+        </div>
+        <div class="right-section">
+            <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <button class="login-button"><a href="signUp" style="color: white">Sign Up</a></button>
+        </div>
+    </div>
+
+    <!--Content here-->
+    <div class="title">
+        <p>Team Members</p>
+    </div>
+
+    <div class="container">
+        <!-- Form to Add a New Member -->
+        <form id="addMemberForm" action="/add-member" method="POST">
+            <div class="form-group">
+                <label for="memberName" class="sub_title">Add a New Team Member</label>
+                <input type="text" id="memberName" name="name" class="form-control" placeholder="Enter member name" required>
+            </div>
+            <button type="submit" class="button">Add Member</button>
+        </form>
+
+        <hr>
+
+        <!-- Current Team Members List -->
+        <h4>Team Members</h4>
+        <ul id="membersList" class="list-group mt-3">
+            <!-- Members will be dynamically populated here -->
+        </ul>
+    </div>
+
+    <!-- Script to fetch and remove team members -->
+    <script>
+        window.onload = function () {
+        fetchMembers();
+
+        // Function to fetch and display current members
+        function fetchMembers() {
+            fetch("/members") // Fetch members from the server
+                .then(response => response.json())
+                .then(data => {
+                    const membersList = document.getElementById("membersList");
+                    membersList.innerHTML = ''; // Clear the list before appending new items
+
+                    data.forEach(member => {
+                        const listItem = document.createElement("li");
+                        listItem.className = "list-group-item d-flex justify-content-between align-items-center";
+                        listItem.textContent = member.name;
+
+                        const removeButton = document.createElement("button");
+                        removeButton.className = "button";
+                        removeButton.textContent = "Remove";
+                        removeButton.onclick = () => removeMember(member.id);
+
+                        listItem.appendChild(removeButton);
+                        membersList.appendChild(listItem);
+                    });
+                })
+                .catch(error => console.error("Error fetching members:", error));
+        }
+
+        // Function to remove a member by ID
+        function removeMember(memberId) {
+            fetch(`/remove-member?id=${memberId}`)
+                .then(response => {
+                    if (response.ok) {
+                        fetchMembers(); // Refresh the members list after removal
+                    } else {
+                        console.error("Failed to remove member");
+                    }
+                })
+                .catch(error => console.error("Error removing member:", error));
+        }
+    };
+    </script>
+
+</body>
+
+</html>
