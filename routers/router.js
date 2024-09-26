@@ -7,6 +7,7 @@ const Task = require("../model/task")
 let tasksDB = []
 let deletedTasksDB = []
 let members = []
+let archivedTaskDB = []
 
 router.get("/productBacklog", (req, res) => {
     res.render("productBacklog.html", { tasks: tasksDB });
@@ -26,6 +27,10 @@ router.get("/admin", (req, res) => {
 
 router.get("/recycleBin", (req, res) => {
     res.render("recycleBin.html", { tasks: deletedTasksDB });
+});
+
+router.get("/archivedTasks", (req, res) => {
+    res.render("archivedTasks.html", { tasks: archivedTaskDB });
 });
 
 router.get("/editTask", (req, res) => {
@@ -93,6 +98,20 @@ router.post("/removeDeletedTask", function (req, res) {
 		}
     }
 	res.redirect("/recycleBin");
+});
+
+router.post("/archiveTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to archive:', taskName);
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+            archivedTaskDB.push(tasksDB[i])
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/productBacklog");
 });
 
 // Route to get the current list of members

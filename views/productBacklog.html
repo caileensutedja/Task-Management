@@ -22,6 +22,7 @@
             <a href="sprintBacklog">Sprint Backlog</a>
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
+            <a href="archivedTasks">Archive</a>
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
@@ -88,6 +89,12 @@
                             <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>
                         </form>
                     </th>
+                    <th colspan="2" class="archive-button">
+                        <form action="/archiveTask" method="post">
+                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                            <button type="submit" class="archive-btn"><i class="bi bi-archive"></i></button>
+                        </form>
+                    </th>                    
                 </tr>
 
             </table>

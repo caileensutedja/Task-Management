@@ -30,7 +30,7 @@ body {
 
 .topnav .middle-section {
     text-align: center;
-    flex: 2;
+    flex: 2.5;
 }
 
 .topnav .right-section {
@@ -192,6 +192,22 @@ img {
 
 .delete-btn:hover i {
     color: red; 
+}
+
+.archive-btn {
+    background-color: transparent; 
+    border: none; 
+    cursor: pointer; 
+    padding: 0;
+}
+
+.archive-btn i {
+    color: black; 
+    font-size: 1.2em; 
+}
+
+.archive-btn:hover i {
+    color: green; 
 }
 
 /* product backlog css*/
