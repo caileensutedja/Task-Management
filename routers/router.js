@@ -1,5 +1,6 @@
 const path = require("path");
 const express = require("express");
+const bodyParser = require("body-parser");
 const router = express.Router();
 const Task = require("../model/task")
 
@@ -119,15 +120,27 @@ router.get("/members", (req, res) => {
     res.json(members); // members as JSON data
 });
 
+router.use(bodyParser.json())
+
 // Add members
 router.post("/add-member", (req, res) => {
-    const newMemberName = req.body.name;
+    const newMemberFirstName = req.body.newMemberFirstName;
+    const newMemberMiddleName = req.body.newMemberMiddleName;
+    const newMemberLastName = req.body.newMemberLastName;
+    const newMemberUsername = req.body.newMemberUsername;
+    const newMemberPassword = req.body.newMemberPassword
+    const newMemberEmail = req.body.newMemberEmail;
     const newMember = {
         id: members.length + 1, 
-        name: newMemberName
+        memberFirstName: newMemberFirstName,
+        memberMiddleName: newMemberMiddleName,
+        memberLastName: newMemberLastName,
+        memberUsername: newMemberUsername,
+        memberEmail: newMemberEmail,
+        memberPassword: newMemberPassword
     };
-    members.push(newMember); 
-    res.redirect("/manageMembers"); 
+    members.push(newMember);
+    res.redirect("/admin");
 });
 
 //Remove Members
