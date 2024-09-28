@@ -40,8 +40,7 @@
             
             <div class="form-group">
                 <label for="taskType" class="sub_title">Task Type</label>
-                <select id="taskType" name="taskType" required>
-                    <option>--Select Task Type--</option>
+                <select id="taskType">
                     <option>User story</option>
                     <option>Bug</option>
                 </select>
@@ -52,6 +51,7 @@
                 <select id="priority" name="priority" required>
                     <option>--Select priority rating--</option>
                     <option>Medium</option>
+                    <option>-Select priority rating-</option>
                     <option>Urgent</option>
                     <option>Important</option>
                     <option>Low</option>
@@ -69,7 +69,6 @@
                 <label for="description" class="sub_title">Description</label>
                 <select id="description" name="description" required>
                     <option>-Select description type-</option>
-                    <option>Development</option>
                     <option>Planning</option>
                     <option>Testing</option>
                     <option>Integration</option>
@@ -80,7 +79,6 @@
                 <label for="status" class="sub_title">Status</label>
                 <select id="status" name="status" required>
                     <option>-Select status-</option>
-                    <option>Not Started</option>
                     <option>In Progress</option>
                     <option>Complete</option>
                 </select>
@@ -102,32 +100,13 @@
                 </select>
             </div>
             <div class = "add_button">
-                <button onClick="clearEditing">Cancel</button> <button>Confirm</button>
+                <button>Cancel</button> <button>Confirm</button> 
             </div>
         </div>
 
     <script>
         window.onload = function () {
         teamMemberDropDown();
-
-        function taskNameDropDown() {
-            // tasks returns all task objects in task array
-            fetch("/tasks")
-            .then(response => response.json())
-            .then(data => {
-
-                const dropDown = document.getElementById("taskName");
-                dropDown.innerHTML = "";
-
-                // for every task, add its name as an option for the drop down list
-                data.forEach(task => {
-                    const taskOption = document.createElement("option");
-                    taskOption.textContent = task.taskName;
-                    dropDown.appendChild(taskOption);
-                })
-            })
-            .catch(error => console.error("Error fetching tasks:", error))
-        }
 
         function teamMemberDropDown() {
             fetch("/members")

@@ -43,7 +43,7 @@
             </div>
             
             <div class="form-group">
-                <label for="sprintStartDate" class="sub_title">Sprint Start Date</label>
+                <label for="sprintStartDay" class="sub_title">Sprint Start Date</label>
                 <div>
                     <input type="number" name="sprintStartDay" placeholder="Day" min="1" max="31" required>
                     <input type="number" name="sprintStartMonth" placeholder="Month" min="1" max="12" required>
@@ -52,17 +52,17 @@
             </div>
 
             <div class="form-group">
-                <label for="sprintEndDate" class="sub_title">Sprint Start Date</label>
+                <label for="sprintEndDay" class="sub_title">Sprint Start Date</label>
                 <div>
-                    <input type="number" name="sprintEndDate" placeholder="Day" min="1" max="31" required>
+                    <input type="number" name="sprintEndDay" placeholder="Day" min="1" max="31" required>
                     <input type="number" name="sprintEndMonth" placeholder="Month" min="1" max="12" required>
                     <input type="number" name="sprintEndYear" placeholder="Year" min="2000" max="2100" required>
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="status" class="sub_title">Sprint Status</label>
-                <select name="status" required>
+                <label for="sprintStatus" class="sub_title">Sprint Status</label>
+                <select name="sprintStatus" required>
                     <option value="">-Select sprint status-</option>
                     <option value="Not started">Not started</option>
                     <option value="To Do">To Do</option>
@@ -75,6 +75,7 @@
                 <label for="assignMember" class="sub_title">Assign member</label>
                 <select name="assignMember" id="assignMember" required>
                     <option value="">-Select member-</option>
+                    <option value="asdf">an option</option>
                 </select>
             </div>
 
