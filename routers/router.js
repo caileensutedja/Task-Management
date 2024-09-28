@@ -3,6 +3,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const router = express.Router();
 const Task = require("../model/task")
+const Sprint = require("../model/sprint")
 
 
 // local task database
@@ -162,6 +163,44 @@ router.get("/remove-member", (req, res) => {
     const memberId = parseInt(req.query.id);
     members = members.filter(member => member.id !== memberId);
     res.redirect("/admin");
+});
+
+//add Sprint
+router.get("/addSprint", (req, res) => {
+    res.render("addSprint.html");
+});
+
+router.post('/addSprint', function (req, res) {
+    let reqBody = req.body;
+
+	let newSprint = new Sprint(
+        reqBody.taskName, 
+        reqBody.taskType, 
+        reqBody.priority, 
+        reqBody.assignMember, 
+        reqBody.description, 
+        reqBody.status,
+        reqBody.storyPoints);
+    
+    tasksDB.push(newTask);
+
+    console.log(tasksDB);
+
+	res.redirect("/productBacklog");
+})
+
+router.post("/deleteTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to delete:', taskName);
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+            deletedTasksDB.push(tasksDB[i])
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/productBacklog");
 });
 
 module.exports = router;
