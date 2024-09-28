@@ -4,10 +4,13 @@ const bodyParser = require("body-parser");
 const router = express.Router();
 const Task = require("../model/task")
 
+
 // local task database
 let tasksDB = []
 let deletedTasksDB = []
 let members = []
+
+router.use(bodyParser.json())
 
 router.get("/productBacklog", (req, res) => {
     res.render("productBacklog.html", { tasks: tasksDB });
@@ -96,12 +99,42 @@ router.post("/removeDeletedTask", function (req, res) {
 	res.redirect("/recycleBin");
 });
 
+router.post("/editTask", function (req, res) {
+    let reqBody = req.body;
+    const taskName = reqBody.taskName;
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+
+    let newTask = new Task(
+        taskName, 
+        reqBody.taskType, 
+        reqBody.priority, 
+        reqBody.assignMember, 
+        reqBody.description, 
+        reqBody.status,
+        reqBody.storyPoints);
+
+    tasksDB.push(newTask);
+
+    console.log(tasksDB);
+
+    res.redirect("/productBacklog");
+
+})
+
+router.get("/tasks", function (req, res) {
+    res.json(tasksDB);
+})
+
 // Route to get the current list of members
 router.get("/members", (req, res) => {
     res.json(members); // members as JSON data
 });
-
-router.use(bodyParser.json())
 
 // Add members
 router.post("/add-member", (req, res) => {
@@ -128,7 +161,7 @@ router.post("/add-member", (req, res) => {
 router.get("/remove-member", (req, res) => {
     const memberId = parseInt(req.query.id);
     members = members.filter(member => member.id !== memberId);
-    res.redirect("/manageMembers");
+    res.redirect("/admin");
 });
 
 module.exports = router;
