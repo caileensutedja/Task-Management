@@ -10,12 +10,14 @@ let tasksDB = []
 let deletedTasksDB = []
 let members = []
 
+let sprintsDB = []
+
 router.get("/productBacklog", (req, res) => {
     res.render("productBacklog.html", { tasks: tasksDB });
 });
 
 router.get("/sprintBacklog", (req, res) => {
-    res.render("sprintBacklog.html");
+    res.render("sprintBacklog.html", { sprints: sprintsDB});
 });
 
 router.get("/sprintBoard", (req, res) => {
@@ -141,33 +143,36 @@ router.post('/addSprint', function (req, res) {
     let reqBody = req.body;
 
 	let newSprint = new Sprint(
-        reqBody.taskName, 
-        reqBody.taskType, 
-        reqBody.priority, 
-        reqBody.assignMember, 
-        reqBody.description, 
-        reqBody.status,
-        reqBody.storyPoints);
+        reqBody.sprintName,
+        reqBody.sprintStartDay,
+        reqBody.sprintStartMonth,
+        reqBody.sprintStartYear,
+        reqBody.sprintEndDay,
+        reqBody.sprintEndMonth,
+        reqBody.sprintEndYear,
+        reqBody.sprintStatus,
+        reqBody.assignMember);
+
     
-    tasksDB.push(newTask);
+    sprintsDB.push(newSprint);
 
-    console.log(tasksDB);
+    console.log(sprintsDB);
 
-	res.redirect("/productBacklog");
+	res.redirect("/sprintBacklog");
 })
 
-router.post("/deleteTask", function (req, res) {
-    let taskName = req.body.taskName;
-    console.log('Task to delete:', taskName);
+router.post("/deleteSprint", function (req, res) {
+    let sprintName = req.body.sprintName;
+    console.log('Sprint to delete:', sprintName);
 
-    for (let i = 0; i < tasksDB.length; i++) {
-		if (tasksDB[i].taskName === taskName) {
-            deletedTasksDB.push(tasksDB[i])
-			tasksDB.splice(i, 1);
+    for (let i = 0; i < sprintsDB.length; i++) {
+		if (sprintsDB[i].sprintName === sprintName) {
+            // deletedTasksDB.push(tasksDB[i])
+			sprintsDB.splice(i, 1);
 			break;
 		}
     }
-	res.redirect("/productBacklog");
+	res.redirect("/sprintBacklog");
 });
 
 module.exports = router;
