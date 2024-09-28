@@ -1,4 +1,3 @@
-const path = require("path");
 const express = require("express");
 const bodyParser = require("body-parser");
 const router = express.Router();
@@ -10,6 +9,7 @@ const Sprint = require("../model/sprint")
 let tasksDB = []
 let deletedTasksDB = []
 let members = []
+var currentEditingTaskName;
 
 router.use(bodyParser.json())
 
@@ -43,10 +43,6 @@ router.get("/login", (req, res) => {
 
 router.get("/signup", (req, res) => {
     res.render("signup.html");
-});
-
-router.get("/manageMembers", (req, res) => {
-    res.render("manageMembers.html");
 });
 
 /* add task */
@@ -100,19 +96,19 @@ router.post("/removeDeletedTask", function (req, res) {
 	res.redirect("/recycleBin");
 });
 
-router.post("/editTask", function (req, res) {
+router.post("/editTaskFunction", function (req, res) {
     let reqBody = req.body;
-    const taskName = reqBody.taskName;
-
+    const currTaskName = currentEditingTaskName;
+    console.log(currTaskName);
     for (let i = 0; i < tasksDB.length; i++) {
-		if (tasksDB[i].taskName === taskName) {
+		if (tasksDB[i].taskName === currTaskName) {
 			tasksDB.splice(i, 1);
 			break;
 		}
     }
 
     let newTask = new Task(
-        taskName, 
+        reqBody.taskName, 
         reqBody.taskType, 
         reqBody.priority, 
         reqBody.assignMember, 
@@ -120,12 +116,20 @@ router.post("/editTask", function (req, res) {
         reqBody.status,
         reqBody.storyPoints);
 
+
     tasksDB.push(newTask);
 
     console.log(tasksDB);
 
     res.redirect("/productBacklog");
 
+})
+
+router.post("/directToEditTask", function (req, res) {
+    let reqBody = req.body;
+    const oldTaskName = reqBody.taskName;
+    currentEditingTaskName = oldTaskName;
+    res.redirect("/editTask");
 })
 
 router.get("/tasks", function (req, res) {
@@ -142,7 +146,6 @@ router.post("/add-member", (req, res) => {
     const newMemberFirstName = req.body.newMemberFirstName;
     const newMemberMiddleName = req.body.newMemberMiddleName;
     const newMemberLastName = req.body.newMemberLastName;
-    const newMemberUsername = req.body.newMemberUsername;
     const newMemberPassword = req.body.newMemberPassword
     const newMemberEmail = req.body.newMemberEmail;
     const newMember = {
@@ -150,7 +153,7 @@ router.post("/add-member", (req, res) => {
         memberFirstName: newMemberFirstName,
         memberMiddleName: newMemberMiddleName,
         memberLastName: newMemberLastName,
-        memberUsername: newMemberUsername,
+        memberUsername: newMemberFirstName,
         memberEmail: newMemberEmail,
         memberPassword: newMemberPassword
     };
@@ -165,6 +168,15 @@ router.get("/remove-member", (req, res) => {
     res.redirect("/admin");
 });
 
+//Reset password
+router.post("/reset-password", (req, res) => {
+    const memberId = parseInt(req.query.id);
+    const currMember = members.filter(member => member.id === memberId);
+    currMember.memberPassword = req.body.newPassword;
+    console.log(req.body.newPassword)
+    res.redirect("/admin");
+})
+
 //add Sprint
 router.get("/addSprint", (req, res) => {
     res.render("addSprint.html");
@@ -173,14 +185,6 @@ router.get("/addSprint", (req, res) => {
 router.post('/addSprint', function (req, res) {
     let reqBody = req.body;
 
-	let newSprint = new Sprint(
-        reqBody.taskName, 
-        reqBody.taskType, 
-        reqBody.priority, 
-        reqBody.assignMember, 
-        reqBody.description, 
-        reqBody.status,
-        reqBody.storyPoints);
     
     tasksDB.push(newTask);
 
