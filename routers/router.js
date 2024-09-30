@@ -1,4 +1,3 @@
-const path = require("path");
 const express = require("express");
 const bodyParser = require("body-parser");
 const router = express.Router();
@@ -10,15 +9,17 @@ const Sprint = require("../model/sprint")
 let tasksDB = []
 let deletedTasksDB = []
 let members = []
+let archivedTaskDB = []
+var currentEditingTaskName;
 
 router.use(bodyParser.json())
-
+let sprintsDB = []
 router.get("/productBacklog", (req, res) => {
     res.render("productBacklog.html", { tasks: tasksDB });
 });
 
 router.get("/sprintBacklog", (req, res) => {
-    res.render("sprintBacklog.html");
+    res.render("sprintBacklog.html", { sprints: sprintsDB});
 });
 
 router.get("/sprintBoard", (req, res) => {
@@ -33,6 +34,10 @@ router.get("/recycleBin", (req, res) => {
     res.render("recycleBin.html", { tasks: deletedTasksDB });
 });
 
+router.get("/archivedTasks", (req, res) => {
+    res.render("archivedTasks.html", { tasks: archivedTaskDB });
+});
+
 router.get("/editTask", (req, res) => {
     res.render("editTask.html");
 });
@@ -43,10 +48,6 @@ router.get("/login", (req, res) => {
 
 router.get("/signup", (req, res) => {
     res.render("signup.html");
-});
-
-router.get("/manageMembers", (req, res) => {
-    res.render("manageMembers.html");
 });
 
 /* add task */
@@ -100,37 +101,20 @@ router.post("/removeDeletedTask", function (req, res) {
 	res.redirect("/recycleBin");
 });
 
-router.post("/editTask", function (req, res) {
-    let reqBody = req.body;
-    const taskName = reqBody.taskName;
+router.post("/archiveTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to archive:', taskName);
 
     for (let i = 0; i < tasksDB.length; i++) {
 		if (tasksDB[i].taskName === taskName) {
+            archivedTaskDB.push(tasksDB[i])
 			tasksDB.splice(i, 1);
 			break;
 		}
     }
+	res.redirect("/productBacklog");
+});
 
-    let newTask = new Task(
-        taskName, 
-        reqBody.taskType, 
-        reqBody.priority, 
-        reqBody.assignMember, 
-        reqBody.description, 
-        reqBody.status,
-        reqBody.storyPoints);
-
-    tasksDB.push(newTask);
-
-    console.log(tasksDB);
-
-    res.redirect("/productBacklog");
-
-})
-
-router.get("/tasks", function (req, res) {
-    res.json(tasksDB);
-})
 
 // Route to get the current list of members
 router.get("/members", (req, res) => {
@@ -142,7 +126,6 @@ router.post("/add-member", (req, res) => {
     const newMemberFirstName = req.body.newMemberFirstName;
     const newMemberMiddleName = req.body.newMemberMiddleName;
     const newMemberLastName = req.body.newMemberLastName;
-    const newMemberUsername = req.body.newMemberUsername;
     const newMemberPassword = req.body.newMemberPassword
     const newMemberEmail = req.body.newMemberEmail;
     const newMember = {
@@ -150,7 +133,7 @@ router.post("/add-member", (req, res) => {
         memberFirstName: newMemberFirstName,
         memberMiddleName: newMemberMiddleName,
         memberLastName: newMemberLastName,
-        memberUsername: newMemberUsername,
+        memberUsername: newMemberFirstName,
         memberEmail: newMemberEmail,
         memberPassword: newMemberPassword
     };
@@ -165,6 +148,15 @@ router.get("/remove-member", (req, res) => {
     res.redirect("/admin");
 });
 
+//Reset password
+router.post("/reset-password", (req, res) => {
+    const memberId = parseInt(req.query.id);
+    const currMember = members.filter(member => member.id === memberId);
+    currMember.memberPassword = req.body.newPassword;
+    console.log(req.body.newPassword)
+    res.redirect("/admin");
+})
+
 //add Sprint
 router.get("/addSprint", (req, res) => {
     res.render("addSprint.html");
@@ -174,33 +166,71 @@ router.post('/addSprint', function (req, res) {
     let reqBody = req.body;
 
 	let newSprint = new Sprint(
-        reqBody.taskName, 
-        reqBody.taskType, 
-        reqBody.priority, 
-        reqBody.assignMember, 
-        reqBody.description, 
-        reqBody.status,
-        reqBody.storyPoints);
+        reqBody.sprintName,
+        reqBody.sprintStartDay,
+        reqBody.sprintStartMonth,
+        reqBody.sprintStartYear,
+        reqBody.sprintEndDay,
+        reqBody.sprintEndMonth,
+        reqBody.sprintEndYear,
+        reqBody.sprintStatus,
+        reqBody.assignMember);
+
     
-    tasksDB.push(newTask);
+    sprintsDB.push(newSprint);
 
-    console.log(tasksDB);
+    console.log(sprintsDB);
 
-	res.redirect("/productBacklog");
+	res.redirect("/sprintBacklog");
 })
 
-router.post("/deleteTask", function (req, res) {
-    let taskName = req.body.taskName;
-    console.log('Task to delete:', taskName);
+router.post("/deleteSprint", function (req, res) {
+    let sprintName = req.body.sprintName;
+    console.log('Sprint to delete:', sprintName);
 
-    for (let i = 0; i < tasksDB.length; i++) {
-		if (tasksDB[i].taskName === taskName) {
-            deletedTasksDB.push(tasksDB[i])
-			tasksDB.splice(i, 1);
+    for (let i = 0; i < sprintsDB.length; i++) {
+		if (sprintsDB[i].sprintName === sprintName) {
+            // deletedTasksDB.push(tasksDB[i])
+			sprintsDB.splice(i, 1);
 			break;
 		}
     }
-	res.redirect("/productBacklog");
+	res.redirect("/sprintBacklog");
+});
+
+router.post("/sprintBoard", (req, res) => {
+    let sprintName = req.body.sprintName;
+
+
+    sprintTasks = []
+    for (let i = 0; i < tasksDB.length; i++){
+        if (tasksDB[i].sprint === sprintName){
+            sprintTasks.push(tasksDB[i])
+        }
+
+    }
+    res.render("sprintBoard.html", { tasksList: sprintTasks }); // information to be passed through here, change the inside stuff in {}
+
+    
+    
+});
+
+router.post("/directToAddToSprint", (req, res) => {
+    let taskName = req.body.taskName;
+    res.render("addToSprint.html", { taskName: taskName, sprints: sprintsDB });
+});
+
+router.post("/addToSprint", (req, res) => {
+    let taskName = req.body.taskName;
+    let sprintName = req.body.sprintName
+    for (let i = 0; i < tasksDB.length; i++){
+        if (tasksDB[i].name === taskName){
+            tasksDB[i].sprint = sprintName
+            tasksDB[i].sprintColumn = "Backlog"
+        }
+
+    }
+    res.redirect("/productBacklog");
 });
 
 module.exports = router;

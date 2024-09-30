@@ -21,6 +21,7 @@
             <a href="sprintBacklog">Sprint Backlog</a>
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
+            <a href="archivedTasks">Archive</a>
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
@@ -32,18 +33,15 @@
         <div class="title">
             <p>Edit Tasks</p>
         </div>
-        <form action="/editTask" method="POST" class="container" id="edit-task-form">
+        <form action="/editTaskFunction" method="POST" class="container" id="edit-task-form">
             <div class="form-group">
                 <label for="taskName" class="sub_title">Task Name</label>
-                <select type="text" id="taskName" name="taskName" aria-placeholder="Task Name" required>
-                    <option>No tasks</option>
-                </select>
+                <input type="text" name="taskName" id="taskName" required></input>
             </div>
             
             <div class="form-group">
                 <label for="taskType" class="sub_title">Task Type</label>
-                <select id="taskType" name="taskType" required>
-                    <option>--Select Task Type--</option>
+                <select id="taskType">
                     <option>User story</option>
                     <option>Bug</option>
                 </select>
@@ -51,9 +49,10 @@
 
             <div class="form-group">
                 <label for="priority" class="sub_title">Priority</label>
-                <select id="priority" name="priority">
+                <select id="priority" name="priority" required>
                     <option>--Select priority rating--</option>
                     <option>Medium</option>
+                    <option>-Select priority rating-</option>
                     <option>Urgent</option>
                     <option>Important</option>
                     <option>Low</option>
@@ -62,16 +61,15 @@
 
             <div class="form-group">
                 <label for="assignMember" class="sub_title">Assign member</label>
-                <select id="assignMember"name="assignMember">
+                <select id="assignMember"name="assignMember" required>
                     <option>No members</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label for="description" class="sub_title">Description</label>
-                <select id="description" name="description">
+                <select id="description" name="description" required>
                     <option>-Select description type-</option>
-                    <option>Development</option>
                     <option>Planning</option>
                     <option>Testing</option>
                     <option>Integration</option>
@@ -80,9 +78,8 @@
 
             <div class="form-group">
                 <label for="status" class="sub_title">Status</label>
-                <select id="status" name="status">
+                <select id="status" name="status" required>
                     <option>-Select status-</option>
-                    <option>Not Started</option>
                     <option>In Progress</option>
                     <option>Complete</option>
                 </select>
@@ -90,7 +87,7 @@
 
             <div class="form-group">
                 <label for="storyPoints" class="sub_title">Story Points</label>
-                <select id="storyPoints" name="storyPoints">
+                <select id="storyPoints" name="storyPoints" required>
                     <option value="">-Select Story Points-</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -104,33 +101,13 @@
                 </select>
             </div>
             <div class = "add_button">
-                <button onClick="clearEditing">Cancel</button> <button>Confirm</button>
+                <button>Cancel</button> <button>Confirm</button> 
             </div>
         </div>
 
     <script>
         window.onload = function () {
-        taskNameDropDown();
         teamMemberDropDown();
-        
-        function taskNameDropDown() {
-            // tasks returns all task objects in task array
-            fetch("/tasks")
-            .then(response => response.json())
-            .then(data => {
-
-                const dropDown = document.getElementById("taskName");
-                dropDown.innerHTML = "";
-
-                // for every task, add its name as an option for the drop down list
-                data.forEach(task => {
-                    const taskOption = document.createElement("option");
-                    taskOption.textContent = task.taskName;
-                    dropDown.appendChild(taskOption);
-                })
-            })
-            .catch(error => console.error("Error fetching tasks:", error))
-        }
 
         function teamMemberDropDown() {
             fetch("/members")

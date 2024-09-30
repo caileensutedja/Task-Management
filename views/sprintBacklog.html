@@ -21,6 +21,7 @@
             <a href="sprintBacklog">Sprint Backlog</a>
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
+            <a href="archivedTasks">Archive</a>
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
@@ -34,52 +35,42 @@
     </div>
 
     </div>
-    <div class = "add_button">
+    <div class = "button">
         <a href="addSprint">
             <button>Add Sprint</button>
         </a>
     </div>
+
     <div class="task-grid">
-        <div class="task_box"> 
-            <span>Sprint:</span><br>
-            <span>Status:</span><br>
-            <span>Team Members:</span>
 
-        </div>
-        <div class="task_box"> 
-            <span>Sprint:</span><br>
-            <span>Status:</span><br>
-            <span>Team Members:</span>
+        <% for(let i=0;i<sprints.length;i++){ %>
+            <form action="sprintBoard" method="post" class="task-box" style="cursor: pointer;">
+                <input type="hidden" name="sprintName" value="<%= sprints[i].sprintName %>">
+                <table onclick="this.closest('form').submit();">
 
-        </div>
-        <div class="task_box"> 
-            <span>Sprint:</span><br>
-            <span>Status:</span><br>
-            <span>Team Members:</span>
+                    <tr>
+                        <th>Sprint</th>
+                        <td><%= sprints[i].sprintName %></td>
+                    </tr>
+                    <tr>
+                        <th>Start Date</th>
+                        <td><%= sprints[i].sprintStartDay + '/' + sprints[i].sprintStartMonth + '/' + sprints[i].sprintStartYear %></td>
+                    </tr>
+                    <tr>
+                        <th>End Date</th>
+                        <td><%= sprints[i].sprintEndDay + '/' + sprints[i].sprintEndMonth + '/' + sprints[i].sprintEndYear %></td>
+                    </tr>
+                    <tr>
+                        <th>Sprint Status</th>
+                        <td><%= sprints[i].sprintStatus%></td>
+                    </tr>
 
-        </div>
-        <div class="task_box"> 
-            <span>Sprint:</span><br>
-            <span>Status:</span><br>
-            <span>Team Members:</span>
+                </table>
+            </form>
+            
+    
+        <% } %>
 
-        </div>
-        <div class="task_box"> 
-            <span>Sprint:</span><br>
-            <span>Status:</span><br>
-            <span>Team Members:</span>
-
-        </div>
-        <div class="task_box"> 
-            <span>Sprint:</span><br>
-            <span>Status:</span><br>
-            <span>Team Members:</span>
-
-        </div>
     </div>
-    <div class = "board_button">
-    <a href="sprintBoard">
-        <button>Sprint Board</button>
-    </a>
-    </div>
+
 </body>
