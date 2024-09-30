@@ -40,7 +40,8 @@
             
             <div class="form-group">
                 <label for="taskType" class="sub_title">Task Type</label>
-                <select id="taskType">
+                <select id="taskType" required>
+                    <option value="">-Select task type-</option>
                     <option>User story</option>
                     <option>Bug</option>
                 </select>
@@ -49,9 +50,8 @@
             <div class="form-group">
                 <label for="priority" class="sub_title">Priority</label>
                 <select id="priority" name="priority" required>
-                    <option>--Select priority rating--</option>
+                    <option value="">-Select priority rating-</option>
                     <option>Medium</option>
-                    <option>-Select priority rating-</option>
                     <option>Urgent</option>
                     <option>Important</option>
                     <option>Low</option>
@@ -60,15 +60,15 @@
 
             <div class="form-group">
                 <label for="assignMember" class="sub_title">Assign member</label>
-                <select id="assignMember"name="assignMember" required>
-                    <option>No members</option>
+                <select id="assignMember" name="assignMember" required>
+                    <option value="">No members</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label for="description" class="sub_title">Description</label>
                 <select id="description" name="description" required>
-                    <option>-Select description type-</option>
+                    <option value="">-Select description type-</option>
                     <option>Planning</option>
                     <option>Testing</option>
                     <option>Integration</option>
@@ -78,7 +78,7 @@
             <div class="form-group">
                 <label for="status" class="sub_title">Status</label>
                 <select id="status" name="status" required>
-                    <option>-Select status-</option>
+                    <option value="">-Select status-</option>
                     <option>In Progress</option>
                     <option>Complete</option>
                 </select>
@@ -100,8 +100,9 @@
                 </select>
             </div>
             <div class = "add_button">
-                <button>Cancel</button> <button>Confirm</button> 
+                <button>Confirm</button> <button type="button" onClick="clearEditing(); return false">Cancel</button>
             </div>
+            </form>
         </div>
 
     <script>
@@ -128,7 +129,7 @@
     }
 
         function clearEditing() {
-            document.getElementById("edit-task-form").reset()
+            history.back();
         }
     </script>
 
