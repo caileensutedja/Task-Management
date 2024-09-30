@@ -1,10 +1,20 @@
 const path = require("path");
 const express = require("express");
+const bodyParser = require("body-parser");
 const router = express.Router();
+const Task = require("../model/task")
+const Sprint = require("../model/sprint")
 
+
+// local task database
+let tasksDB = []
+let deletedTasksDB = []
+let members = []
+
+router.use(bodyParser.json())
 
 router.get("/productBacklog", (req, res) => {
-    res.render("productBacklog.html");
+    res.render("productBacklog.html", { tasks: tasksDB });
 });
 
 router.get("/sprintBacklog", (req, res) => {
@@ -20,11 +30,7 @@ router.get("/admin", (req, res) => {
 });
 
 router.get("/recycleBin", (req, res) => {
-    res.render("recycleBin.html");
-});
-
-router.get("/addTask", (req, res) => {
-    res.render("addTask.html");
+    res.render("recycleBin.html", { tasks: deletedTasksDB });
 });
 
 router.get("/editTask", (req, res) => {
@@ -39,5 +45,162 @@ router.get("/signup", (req, res) => {
     res.render("signup.html");
 });
 
+router.get("/manageMembers", (req, res) => {
+    res.render("manageMembers.html");
+});
+
+/* add task */
+router.get("/addTask", (req, res) => {
+    res.render("addTask.html");
+});
+
+router.post('/addTask', function (req, res) {
+    let reqBody = req.body;
+
+	let newTask = new Task(
+        reqBody.taskName, 
+        reqBody.taskType, 
+        reqBody.priority, 
+        reqBody.assignMember, 
+        reqBody.description, 
+        reqBody.status,
+        reqBody.storyPoints);
+    
+    tasksDB.push(newTask);
+
+    console.log(tasksDB);
+
+	res.redirect("/productBacklog");
+})
+
+router.post("/deleteTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to delete:', taskName);
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+            deletedTasksDB.push(tasksDB[i])
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/productBacklog");
+});
+
+router.post("/removeDeletedTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to delete forever:', taskName);
+
+    for (let i = 0; i < deletedTasksDB.length; i++) {
+		if (deletedTasksDB[i].taskName === taskName) {
+			deletedTasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/recycleBin");
+});
+
+router.post("/editTask", function (req, res) {
+    let reqBody = req.body;
+    const taskName = reqBody.taskName;
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+
+    let newTask = new Task(
+        taskName, 
+        reqBody.taskType, 
+        reqBody.priority, 
+        reqBody.assignMember, 
+        reqBody.description, 
+        reqBody.status,
+        reqBody.storyPoints);
+
+    tasksDB.push(newTask);
+
+    console.log(tasksDB);
+
+    res.redirect("/productBacklog");
+
+})
+
+router.get("/tasks", function (req, res) {
+    res.json(tasksDB);
+})
+
+// Route to get the current list of members
+router.get("/members", (req, res) => {
+    res.json(members); // members as JSON data
+});
+
+// Add members
+router.post("/add-member", (req, res) => {
+    const newMemberFirstName = req.body.newMemberFirstName;
+    const newMemberMiddleName = req.body.newMemberMiddleName;
+    const newMemberLastName = req.body.newMemberLastName;
+    const newMemberUsername = req.body.newMemberUsername;
+    const newMemberPassword = req.body.newMemberPassword
+    const newMemberEmail = req.body.newMemberEmail;
+    const newMember = {
+        id: members.length + 1, 
+        memberFirstName: newMemberFirstName,
+        memberMiddleName: newMemberMiddleName,
+        memberLastName: newMemberLastName,
+        memberUsername: newMemberUsername,
+        memberEmail: newMemberEmail,
+        memberPassword: newMemberPassword
+    };
+    members.push(newMember);
+    res.redirect("/admin");
+});
+
+//Remove Members
+router.get("/remove-member", (req, res) => {
+    const memberId = parseInt(req.query.id);
+    members = members.filter(member => member.id !== memberId);
+    res.redirect("/admin");
+});
+
+//add Sprint
+router.get("/addSprint", (req, res) => {
+    res.render("addSprint.html");
+});
+
+router.post('/addSprint', function (req, res) {
+    let reqBody = req.body;
+
+	let newSprint = new Sprint(
+        reqBody.taskName, 
+        reqBody.taskType, 
+        reqBody.priority, 
+        reqBody.assignMember, 
+        reqBody.description, 
+        reqBody.status,
+        reqBody.storyPoints);
+    
+    tasksDB.push(newTask);
+
+    console.log(tasksDB);
+
+	res.redirect("/productBacklog");
+})
+
+router.post("/deleteTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to delete:', taskName);
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+            deletedTasksDB.push(tasksDB[i])
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/productBacklog");
+});
 
 module.exports = router;

@@ -32,15 +32,18 @@
         <div class="title">
             <p>Edit Tasks</p>
         </div>
-        <div class="container">
+        <form action="/editTask" method="POST" class="container" id="edit-task-form">
             <div class="form-group">
                 <label for="taskName" class="sub_title">Task Name</label>
-                <input type="text" id="taskName" value="Create Add Task UI">
+                <select type="text" id="taskName" name="taskName" aria-placeholder="Task Name" required>
+                    <option>No tasks</option>
+                </select>
             </div>
             
             <div class="form-group">
                 <label for="taskType" class="sub_title">Task Type</label>
-                <select id="taskType">
+                <select id="taskType" name="taskType" required>
+                    <option>--Select Task Type--</option>
                     <option>User story</option>
                     <option>Bug</option>
                 </select>
@@ -48,9 +51,9 @@
 
             <div class="form-group">
                 <label for="priority" class="sub_title">Priority</label>
-                <select id="priority">
+                <select id="priority" name="priority">
+                    <option>--Select priority rating--</option>
                     <option>Medium</option>
-                    <option>-Select priority rating-</option>
                     <option>Urgent</option>
                     <option>Important</option>
                     <option>Low</option>
@@ -59,18 +62,16 @@
 
             <div class="form-group">
                 <label for="assignMember" class="sub_title">Assign member</label>
-                <select id="assignMember">
-                    <option>Member 1</option>
-                    <option>-Select member-</option>
-                    <option>Member 2</option>
+                <select id="assignMember"name="assignMember">
+                    <option>No members</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label for="description" class="sub_title">Description</label>
-                <select id="description">
-                    <option>Development</option>
+                <select id="description" name="description">
                     <option>-Select description type-</option>
+                    <option>Development</option>
                     <option>Planning</option>
                     <option>Testing</option>
                     <option>Integration</option>
@@ -79,16 +80,81 @@
 
             <div class="form-group">
                 <label for="status" class="sub_title">Status</label>
-                <select id="status">
-                    <option>Not Started</option>
+                <select id="status" name="status">
                     <option>-Select status-</option>
+                    <option>Not Started</option>
                     <option>In Progress</option>
                     <option>Complete</option>
                 </select>
             </div>
+
+            <div class="form-group">
+                <label for="storyPoints" class="sub_title">Story Points</label>
+                <select id="storyPoints" name="storyPoints">
+                    <option value="">-Select Story Points-</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                </select>
+            </div>
             <div class = "add_button">
-                <button>Cancel</button> <button>Confirm</button> 
+                <button onClick="clearEditing">Cancel</button> <button>Confirm</button>
             </div>
         </div>
+
+    <script>
+        window.onload = function () {
+        taskNameDropDown();
+        teamMemberDropDown();
+        
+        function taskNameDropDown() {
+            // tasks returns all task objects in task array
+            fetch("/tasks")
+            .then(response => response.json())
+            .then(data => {
+
+                const dropDown = document.getElementById("taskName");
+                dropDown.innerHTML = "";
+
+                // for every task, add its name as an option for the drop down list
+                data.forEach(task => {
+                    const taskOption = document.createElement("option");
+                    taskOption.textContent = task.taskName;
+                    dropDown.appendChild(taskOption);
+                })
+            })
+            .catch(error => console.error("Error fetching tasks:", error))
+        }
+
+        function teamMemberDropDown() {
+            fetch("/members")
+            .then(response => response.json())
+            .then(data => {
+
+                const memberDropDown = document.getElementById("assignMember");
+                memberDropDown.innerHTML = "";
+
+                // for every task, add its name as an option for the drop down list
+                data.forEach(member => {
+                    const memberOption = document.createElement("option");
+                    memberOption.textContent = member.memberFirstName;
+                    memberDropDown.appendChild(memberOption);
+                })
+            })
+            .catch(error => console.error("Error fetching members:", error))
+        }
+    }
+
+        function clearEditing() {
+            document.getElementById("edit-task-form").reset()
+        }
+    </script>
+
 </body>
 </html>
