@@ -34,7 +34,7 @@
     <div class="title">
         <p>Product Backlog</p>
     </div>
-    <div class = "sub-title-grid">
+    <div class="sub-title-grid">
         <div class="sub_title">
             <label for="selection"></label>
             <select name="selection">
@@ -49,67 +49,52 @@
               <option>UI/UX</option>
               <option>Testing</option>
             </select>
-    
         </div>
-        <div class = "button">
+        <div class="button">
             <a href="addTask">
                 <button>Add Task</button>
             </a>
         </div>
-
     </div>
 
     <div class="task-grid">
-
-        <% for(let i=0;i<tasks.length;i++){ %>
-
-            <table class="task-box">
-
-                <tr>
-                    <th>Task</th>
-                    <td><%= tasks[i].taskName %></td>
-                </tr>
-                <tr>
-                    <th>Tag</th>
-                    <td><%= tasks[i].taskType %></td>
-                </tr>
-                <tr>
-                    <th>Story Points</th>
-                    <td><%= tasks[i].storyPoints %></td>
-                </tr>
-                <tr>
-                    <th>Priority</th>
-                    <td><%= tasks[i].priority %></td>
-                </tr>
-
-                <tr>
-                    <th colspan="1" class="delete-button">
-                        <form action="/deleteTask" method="POST">
-                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                            <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>                           
-                        </form>
-                    </th>
-                    <th>
-                        <form action="/directToAddToSprint" method="POST">
-                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                            <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Add to Sprint</button>
-                        </form>
-                    </th>
-
-                    <th colspan="2" class="archive-button">
-                        <form action="/archiveTask" method="post">
-                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                            <button type="submit" class="archive-btn"><i class="bi bi-archive"></i></button>
-                        </form>
-                    </th>                    
-                </tr>
-
-            </table>
-
-            
-    
+        <% for(let i=0; i<tasks.length; i++){ %>
+            <form action="/editTask" method="GET">
+                <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                <table class="task-box" onclick="this.closest('form').submit();">
+                    <tr>
+                        <th>Task</th>
+                        <td><%= tasks[i].taskName %></td>
+                    </tr>
+                    <tr>
+                        <th>Tag</th>
+                        <td><%= tasks[i].taskType %></td>
+                    </tr>
+                    <tr>
+                        <th>Story Points</th>
+                        <td><%= tasks[i].storyPoints %></td>
+                    </tr>
+                    <tr>
+                        <th>Priority</th>
+                        <td><%= tasks[i].priority %></td>
+                    </tr>
+                </table>
+            </form>
+            <div class="task-actions">
+                <form action="/deleteTask" method="POST" class="inline-form">
+                    <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                    <button type="submit" class="delete-btn"><i class="bi bi-trash"></i></button>
+                </form>
+                <form action="/directToAddToSprint" method="POST" class="inline-form">
+                    <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                    <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Add to Sprint</button>
+                </form>
+                <form action="/archiveTask" method="POST" class="inline-form">
+                    <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                    <button type="submit" class="archive-btn"><i class="bi bi-archive"></i></button>
+                </form>
+            </div>
         <% } %>
-
     </div>
-
 </body>
+</html>
