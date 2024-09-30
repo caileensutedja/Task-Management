@@ -126,7 +126,7 @@ router.post("/sortByPriority", function (req, res) {
     };    
     tasksDB.sort((a, b) => priorityRank[b.priority] - priorityRank[a.priority]);
 
-    res.render("/productBacklog", { tasks: tasksDB });
+    res.redirect("/productBacklog");
 });
 
 // Route to get the current list of members
