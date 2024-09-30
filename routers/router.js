@@ -220,18 +220,37 @@ router.post("/deleteSprint", function (req, res) {
 
 router.post("/sprintBoard", (req, res) => {
     let sprintName = req.body.sprintName;
-    for (let i = 0; i < sprintsDB.length; i++) {
-        // This finds the sprint that needs to be loaded into sprintboard, There is
-        // yet to be info on what tasks are associated with it, and what columns they are
-        // in (default would be backlog), the rendering would be done similar to how its done
-        // in product backlog and sprint backlog (a for loop cycling through everything, this
-        // would be done in the sprint board code)
-		if (sprintsDB[i].sprintName === sprintName) {
-			res.render("sprintBoard.html", { sprintName: sprintName }); // information to be passed through here, change the inside stuff in {}
-			break;
-		}
+
+
+    sprintTasks = []
+    for (let i = 0; i < tasksDB.length; i++){
+        if (tasksDB[i].sprint === sprintName){
+            sprintTasks.push(tasksDB[i])
+        }
+
     }
+    res.render("sprintBoard.html", { tasksList: sprintTasks }); // information to be passed through here, change the inside stuff in {}
+
+    
+    
 });
 
+router.post("/directToAddToSprint", (req, res) => {
+    let taskName = req.body.taskName;
+    res.render("addToSprint.html", { taskName: taskName, sprints: sprintsDB });
+});
+
+router.post("/addToSprint", (req, res) => {
+    let taskName = req.body.taskName;
+    let sprintName = req.body.sprintName
+    for (let i = 0; i < tasksDB.length; i++){
+        if (tasksDB[i].name === taskName){
+            tasksDB[i].sprint = sprintName
+            tasksDB[i].sprintColumn = "Backlog"
+        }
+
+    }
+    res.redirect("/productBacklog");
+});
 
 module.exports = router;

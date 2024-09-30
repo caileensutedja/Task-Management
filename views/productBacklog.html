@@ -89,12 +89,19 @@
                         </form>
                     </th>
                     <th>
+                        <form action="/directToAddToSprint" method="POST">
+                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                            <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Add to Sprint</button>
+                        </form>
+                    </th>
+                    <th>
                         <form action="/directToEditTask" method="POST">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
                             <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Edit Task</button>
                         </form>
                     </th>
                     
+
                 </tr>
 
             </table>

@@ -7,6 +7,8 @@ class Task{
         this.description = description;
         this.status = status;
         this.storyPoints = storyPoints;
+        this.sprint = null;
+        this.sprintColumn = null;
     }
 }
 
