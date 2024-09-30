@@ -9,6 +9,7 @@ const Sprint = require("../model/sprint")
 let tasksDB = []
 let deletedTasksDB = []
 let members = []
+let archivedTaskDB = []
 var currentEditingTaskName;
 
 router.use(bodyParser.json())
@@ -31,6 +32,10 @@ router.get("/admin", (req, res) => {
 
 router.get("/recycleBin", (req, res) => {
     res.render("recycleBin.html", { tasks: deletedTasksDB });
+});
+
+router.get("/archivedTasks", (req, res) => {
+    res.render("archivedTasks.html", { tasks: archivedTaskDB });
 });
 
 router.get("/editTask", (req, res) => {
@@ -96,45 +101,20 @@ router.post("/removeDeletedTask", function (req, res) {
 	res.redirect("/recycleBin");
 });
 
-router.post("/editTaskFunction", function (req, res) {
-    let reqBody = req.body;
-    const currTaskName = currentEditingTaskName;
-    console.log(currTaskName);
+router.post("/archiveTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to archive:', taskName);
+
     for (let i = 0; i < tasksDB.length; i++) {
-		if (tasksDB[i].taskName === currTaskName) {
+		if (tasksDB[i].taskName === taskName) {
+            archivedTaskDB.push(tasksDB[i])
 			tasksDB.splice(i, 1);
 			break;
 		}
     }
+	res.redirect("/productBacklog");
+});
 
-    let newTask = new Task(
-        reqBody.taskName, 
-        reqBody.taskType, 
-        reqBody.priority, 
-        reqBody.assignMember, 
-        reqBody.description, 
-        reqBody.status,
-        reqBody.storyPoints);
-
-
-    tasksDB.push(newTask);
-
-    console.log(tasksDB);
-
-    res.redirect("/productBacklog");
-
-})
-
-router.post("/directToEditTask", function (req, res) {
-    let reqBody = req.body;
-    const oldTaskName = reqBody.taskName;
-    currentEditingTaskName = oldTaskName;
-    res.redirect("/editTask");
-})
-
-router.get("/tasks", function (req, res) {
-    res.json(tasksDB);
-})
 
 // Route to get the current list of members
 router.get("/members", (req, res) => {

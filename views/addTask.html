@@ -22,6 +22,7 @@
             <a href="sprintBacklog">Sprint Backlog</a>
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
+            <a href="archivedTasks">Archive</a>
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
@@ -82,27 +83,11 @@
 
                 <div class="form-group">
                     <label for="status" class="sub_title">Status</label>
-                    <select name="status" required>
-                        <option value="">-Select status-</option>
-                        <option value="Not Started">Not Started</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Complete">Complete</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="storyPoints" class="sub_title">Story Points</label>
-                    <select name="storyPoints" required>
-                        <option value="">-Select Story Points-</option>
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                        <option value="6">6</option>
-                        <option value="7">7</option>
-                        <option value="8">8</option>
-                        <option value="9">9</option>
+                    <select id="status">
+                        <option>-Select status-</option>
+                        <option>Not Started</option>
+                        <option>In Progress</option>
+                        <option>Complete</option>
                     </select>
                 </div>
 
