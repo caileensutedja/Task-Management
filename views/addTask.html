@@ -99,15 +99,9 @@
                 </div>
 
                 <div class = "button">
-                    <button type="submit">Confirm</button> 
+                    <button type="submit">Confirm</button> <button type="button" onClick="cancel(); return false">Cancel</button>
                 </div>
-
             </form>
-
-            <div class = "button">
-                <button>Cancel</button>
-            </div>
-
         </div>
         
     <!-- Script to dynamically fetch and populate member options -->
@@ -128,6 +122,10 @@
                 })
                 .catch(error => console.error("Error fetching members:", error));
         };
+
+        function cancel() {
+            history.back();
+        }
     </script>
 </body>
 
