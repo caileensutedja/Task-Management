@@ -101,6 +101,21 @@ router.post("/removeDeletedTask", function (req, res) {
 	res.redirect("/recycleBin");
 });
 
+router.post("/archiveTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to archive:', taskName);
+
+    for (let i = 0; i < tasksDB.length; i++) {
+		if (tasksDB[i].taskName === taskName) {
+            archivedTaskDB.push(tasksDB[i])
+			tasksDB.splice(i, 1);
+			break;
+		}
+    }
+	res.redirect("/productBacklog");
+});
+
+
 // Route to get the current list of members
 router.get("/members", (req, res) => {
     res.json(members); // members as JSON data
