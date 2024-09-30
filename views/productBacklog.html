@@ -89,6 +89,13 @@
                             <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>                           
                         </form>
                     </th>
+                    <th>
+                        <form action="/directToAddToSprint" method="POST">
+                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                            <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Add to Sprint</button>
+                        </form>
+                    </th>
+
                     <th colspan="2" class="archive-button">
                         <form action="/archiveTask" method="post">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
