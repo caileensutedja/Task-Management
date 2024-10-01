@@ -115,6 +115,18 @@ router.post("/archiveTask", function (req, res) {
 	res.redirect("/productBacklog");
 });
 
+// updated product backlog after sorting 
+router.post("/sortByPriority", function (req, res) {
+    const priorityRank = {
+        "Urgent": 4,
+        "Important": 3,
+        "Medium": 2,
+        "Low": 1
+    };    
+    tasksDB.sort((a, b) => priorityRank[b.priority] - priorityRank[a.priority]);
+
+    res.redirect("/productBacklog");
+});
 
 // Route to get the current list of members
 router.get("/members", (req, res) => {
