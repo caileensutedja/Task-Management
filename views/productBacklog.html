@@ -33,43 +33,41 @@
     <div class="title">
         <p>Product Backlog</p>
     </div>
-    <div class = "sub-title-grid">
-        <div class="sub_title">
-            <label for="selection"></label>
-            <select name="selection">
-              <option>High Priority</option>
-              <option>Low Priority</option>
-              <option>Recent</option>
-              <option>Front End</option>
-              <option>Back End</option>
-              <option>API</option>
-              <option>Database</option>
-              <option>Framework</option>
-              <option>UI/UX</option>
-              <option>Testing</option>
-            </select>
-        </div>
 
-        <div class="sub_title">
-            <form action="/sortByPriority" method="POST">
-                <button type="submit">Sort by Priority</button>
-            </form>
+    <div class="sub-title-grid">
+        <div class="inline-container">
+            <div class="sub_title">
+                <label for="selection"></label>
+                <select name="selection">
+                  <option>High Priority</option>
+                  <option>Low Priority</option>
+                  <option>Recent</option>
+                  <option>Front End</option>
+                  <option>Back End</option>
+                  <option>API</option>
+                  <option>Database</option>
+                  <option>Framework</option>
+                  <option>UI/UX</option>
+                  <option>Testing</option>
+                </select>
+            </div>
+            <div class="sub_title">
+                <form action="/sortByPriority" method="POST">
+                    <button type="submit">Sort by Priority</button>
+                </form>
+            </div>
+            <div class="button">
+                <a href="addTask">
+                    <button>Add Task</button>
+                </a>
+            </div>
         </div>
-        
-        <div class = "button">
-            <a href="addTask">
-                <button>Add Task</button>
-            </a>
-        </div>
-
     </div>
 
+
     <div class="task-grid">
-
-        <% for(let i=0;i<tasks.length;i++){ %>
-
+        <% for(let i=0; i<tasks.length; i++){ %>
             <table class="task-box">
-
                 <tr>
                     <th>Task</th>
                     <td><%= tasks[i].taskName %></td>
@@ -86,28 +84,40 @@
                     <th>Priority</th>
                     <td><%= tasks[i].priority %></td>
                 </tr>
-
                 <tr>
-                    <th colspan="1" class="delete-button">
-                        <form action="/deleteTask" method="POST">
+            
+                    <td>
+                        <form action="/deleteTask" method="POST" class="inline-form">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                            <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>                           
+                            <button type="submit" class="delete-btn"><i class="bi bi-trash"></i></button>
                         </form>
-                    </th>
-                    <th colspan="2" class="archive-button">
-                        <form action="/archiveTask" method="post">
+                    </td>
+                    
+                    <td>
+                        <form action="/directToAddToSprint" method="POST" class="inline-form">
+                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                            <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Add to Sprint</button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <form action="/editTask" method="GET">
+                            <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                            <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Edit Task</button>
+                        </form>
+                    </td>
+                    
+                    <td>
+                        <form action="/archiveTask" method="POST" class="inline-form">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
                             <button type="submit" class="archive-btn"><i class="bi bi-archive"></i></button>
                         </form>
-                    </th>                    
+                    </td>
                 </tr>
-
             </table>
-
             
-    
+        
         <% } %>
-
     </div>
-
 </body>
+</html>
