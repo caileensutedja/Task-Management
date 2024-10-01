@@ -117,8 +117,13 @@
                         memberSelect.appendChild(option);
                     });
                 })
-                .catch(error => console.error("Error fetching members:", error));
-        };
+                .catch(error => console.error("Error fetching members:", error))
+        }
+    
+
+        function clearEditing() {
+            history.back();
+        }
     </script>
 
 
