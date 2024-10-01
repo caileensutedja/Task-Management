@@ -5,7 +5,6 @@ class Task{
         this.priority = priority;
         this.assignMember = assignMember;
         this.description = description;
-        this.status = status;
         this.storyPoints = storyPoints;
         this.sprint = null;
         this.sprintColumn = null;
