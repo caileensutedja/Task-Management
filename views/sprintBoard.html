@@ -31,79 +31,184 @@
 
 
     <!--Content here-->
-    <div class="container-fluid mt-5 pt-5">
-        <h1 class="title text-center">Sprint Board</h1>
-    
+    <div class="title">
+        <p>Sprint Board</p>
+    </div>
+    <div class="container-fluid mt-5 pt-5">   
         <div class="row">
             <div class="col">
                 <h2 class="sub_title">Backlog</h2>
                 <% backlogTasks.forEach(function(task) { %>
                     <div class="sprint-task-grid">
-                        <div class="task-box">
-                            <span>Task: <%= task.taskName %></span><br>
-                            <span>Tag: <%= task.taskType %></span><br>
-                            <span>Story Points: <%= task.storyPoints %></span><br>
-                            <span>Priority: <%= task.priority %></span><br>
-                        </div>
+                        <table class="task-box">
+                            <tr>
+                                <th>Task</th>
+                                <td><%= task.taskName %></td>
+                            </tr>
+                            <tr>
+                                <th>Tag</th>
+                                <td><%= task.taskType %></td>
+                            </tr>
+                            <tr>
+                                <th>Story Points</th>
+                                <td><%= task.storyPoints %></td>
+                            </tr>
+                            <tr>
+                                <th>Priority</th>
+                                <td><%= task.priority %></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <form action="/editTask" method="GET">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 <% }); %>
             </div>
-    
+        
             <div class="col">
                 <h2 class="sub_title">To Do</h2>
                 <% todoTasks.forEach(function(task) { %>
                     <div class="sprint-task-grid">
-                        <div class="task-box">
-                            <span>Task: <%= task.taskName %></span><br>
-                            <span>Tag: <%= task.taskType %></span><br>
-                            <span>Story Points: <%= task.storyPoints %></span><br>
-                            <span>Priority: <%= task.priority %></span><br>
-                        </div>
+                        <table class="task-box">
+                            <tr>
+                                <th>Task</th>
+                                <td><%= task.taskName %></td>
+                            </tr>
+                            <tr>
+                                <th>Tag</th>
+                                <td><%= task.taskType %></td>
+                            </tr>
+                            <tr>
+                                <th>Story Points</th>
+                                <td><%= task.storyPoints %></td>
+                            </tr>
+                            <tr>
+                                <th>Priority</th>
+                                <td><%= task.priority %></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <form action="/editTask" method="GET">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 <% }); %>
             </div>
+        
     
             <div class="col">
                 <h2 class="sub_title">Doing</h2>
                 <% doingTasks.forEach(function(task) { %>
                     <div class="sprint-task-grid">
-                        <div class="task-box">
-                            <span>Task: <%= task.taskName %></span><br>
-                            <span>Tag: <%= task.taskType %></span><br>
-                            <span>Story Points: <%= task.storyPoints %></span><br>
-                            <span>Priority: <%= task.priority %></span><br>
-                        </div>
+                        <table class="task-box">
+                            <tr>
+                                <th>Task</th>
+                                <td><%= task.taskName %></td>
+                            </tr>
+                            <tr>
+                                <th>Tag</th>
+                                <td><%= task.taskType %></td>
+                            </tr>
+                            <tr>
+                                <th>Story Points</th>
+                                <td><%= task.storyPoints %></td>
+                            </tr>
+                            <tr>
+                                <th>Priority</th>
+                                <td><%= task.priority %></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <form action="/editTask" method="GET">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 <% }); %>
             </div>
+        
     
             <div class="col">
                 <h2 class="sub_title">Done</h2>
                 <% doneTasks.forEach(function(task) { %>
                     <div class="sprint-task-grid">
-                        <div class="task-box">
-                            <span>Task: <%= task.taskName %></span><br>
-                            <span>Tag: <%= task.taskType %></span><br>
-                            <span>Story Points: <%= task.storyPoints %></span><br>
-                            <span>Priority: <%= task.priority %></span><br>
-                        </div>
+                        <table class="task-box">
+                            <tr>
+                                <th>Task</th>
+                                <td><%= task.taskName %></td>
+                            </tr>
+                            <tr>
+                                <th>Tag</th>
+                                <td><%= task.taskType %></td>
+                            </tr>
+                            <tr>
+                                <th>Story Points</th>
+                                <td><%= task.storyPoints %></td>
+                            </tr>
+                            <tr>
+                                <th>Priority</th>
+                                <td><%= task.priority %></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <form action="/editTask" method="GET">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 <% }); %>
             </div>
+        
     
             <div class="col">
                 <h2 class="sub_title">Archived</h2>
                 <% archivedTasks.forEach(function(task) { %>
                     <div class="sprint-task-grid">
-                        <div class="task-box">
-                            <span>Task: <%= task.taskName %></span><br>
-                            <span>Tag: <%= task.taskType %></span><br>
-                            <span>Story Points: <%= task.storyPoints %></span><br>
-                            <span>Priority: <%= task.priority %></span><br>
-                        </div>
+                        <table class="task-box">
+                            <tr>
+                                <th>Task</th>
+                                <td><%= task.taskName %></td>
+                            </tr>
+                            <tr>
+                                <th>Tag</th>
+                                <td><%= task.taskType %></td>
+                            </tr>
+                            <tr>
+                                <th>Story Points</th>
+                                <td><%= task.storyPoints %></td>
+                            </tr>
+                            <tr>
+                                <th>Priority</th>
+                                <td><%= task.priority %></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <form action="/editTask" method="GET">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </table>
                     </div>
                 <% }); %>
             </div>
+        
             <div class = "board_button">
                 <a href="sprintBacklog">
                     <button>Sprint Backlog</button>
