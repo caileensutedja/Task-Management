@@ -39,8 +39,36 @@ router.get("/archivedTasks", (req, res) => {
 });
 
 router.get("/editTask", (req, res) => {
-    res.render("editTask.html");
+    const { taskName } = req.query;
+    console.log('Received taskName:', taskName); // Debugging line
+    const task = tasksDB.find(t => t.taskName === taskName);
+    if (task) {
+        console.log('Task found:', task); // Debugging line
+        res.render("editTask.html", { task, members });
+    } else {
+        console.log('Task not found'); // Debugging line
+        res.status(404).send('Task not found');
+    }
 });
+
+// Route to handle the form submission and update the task
+router.post("/editTask", (req, res) => {
+    const { originalTaskName, taskName, taskType, priority, assignMember, description, status, storyPoints } = req.body;
+    const task = tasksDB.find(t => t.taskName === originalTaskName);
+    if (task) {
+        task.taskName = taskName;
+        task.taskType = taskType;
+        task.priority = priority;
+        task.assignMember = assignMember;
+        task.description = description;
+        task.status = status;
+        task.storyPoints = storyPoints;
+        res.redirect("/productBacklog");
+    } else {
+        res.status(404).send('Task not found');
+    }
+});
+
 
 router.get("/login", (req, res) => {
     res.render("login.html");
@@ -178,12 +206,8 @@ router.post('/addSprint', function (req, res) {
 
 	let newSprint = new Sprint(
         reqBody.sprintName,
-        reqBody.sprintStartDay,
-        reqBody.sprintStartMonth,
-        reqBody.sprintStartYear,
-        reqBody.sprintEndDay,
-        reqBody.sprintEndMonth,
-        reqBody.sprintEndYear,
+        reqBody.sprintStartDate,
+        reqBody.sprintEndDate,
         reqBody.sprintStatus,
         reqBody.assignMember);
 

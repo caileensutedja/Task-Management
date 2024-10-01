@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sprint Board</title>
+    <title>Edit Task</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="/styles.css">           
 </head>            
@@ -25,112 +25,104 @@
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <button class="login-button"><a href="signUp" style="color: white">Sign Up</a></button>
         </div>
     </div>
 
     <!--Content here-->
-        <div class="title">
-            <p>Edit Tasks</p>
+    <div class="title">
+        <p>Edit Tasks</p>
+    </div>
+    <form action="/editTask" method="POST" class="container" id="edit-task-form">
+        <input type="hidden" name="originalTaskName" value="<%= task.taskName %>" required>
+
+        <div class="form-group">
+            <label for="taskName" class="sub_title">Task Name</label>
+            <input type="text" name="taskName" id="taskName" value="<%= task.taskName %>" required>
         </div>
-        <form action="/editTaskFunction" method="POST" class="container" id="edit-task-form">
-            <div class="form-group">
-                <label for="taskName" class="sub_title">Task Name</label>
-                <input type="text" name="taskName" id="taskName" required></input>
-            </div>
-            
-            <div class="form-group">
-                <label for="taskType" class="sub_title">Task Type</label>
-                <select id="taskType">
-                    <option>User story</option>
-                    <option>Bug</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="priority" class="sub_title">Priority</label>
-                <select id="priority" name="priority" required>
-                    <option>--Select priority rating--</option>
-                    <option>Medium</option>
-                    <option>-Select priority rating-</option>
-                    <option>Urgent</option>
-                    <option>Important</option>
-                    <option>Low</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="assignMember" class="sub_title">Assign member</label>
-                <select id="assignMember"name="assignMember" required>
-                    <option>No members</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="description" class="sub_title">Description</label>
-                <select id="description" name="description" required>
-                    <option>-Select description type-</option>
-                    <option>Planning</option>
-                    <option>Testing</option>
-                    <option>Integration</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="status" class="sub_title">Status</label>
-                <select id="status" name="status" required>
-                    <option>-Select status-</option>
-                    <option>In Progress</option>
-                    <option>Complete</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="storyPoints" class="sub_title">Story Points</label>
-                <select id="storyPoints" name="storyPoints" required>
-                    <option value="">-Select Story Points-</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                </select>
-            </div>
-            <div class = "add_button">
-                <button>Cancel</button> <button>Confirm</button> 
-            </div>
+        
+        <div class="form-group">
+            <label for="taskType" class="sub_title">Task Type</label>
+            <select id="taskType" name="taskType" required>
+                <option value="User story" <%= task.taskType === 'User story' ? 'selected' : '' %>>User story</option>
+                <option value="Bug" <%= task.taskType === 'Bug' ? 'selected' : '' %>>Bug</option>
+            </select>
         </div>
 
-    <script>
+        <div class="form-group">
+            <label for="priority" class="sub_title">Priority</label>
+            <select id="priority" name="priority" required>
+                <option value="Urgent" <%= task.priority === 'Urgent' ? 'selected' : '' %>>Urgent</option>
+                <option value="Important" <%= task.priority === 'Important' ? 'selected' : '' %>>Important</option>
+                <option value="Medium" <%= task.priority === 'Medium' ? 'selected' : '' %>>Medium</option>
+                <option value="Low" <%= task.priority === 'Low' ? 'selected' : '' %>>Low</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="assignMember" class="sub_title">Assign Member</label>
+            <select id="assignMember" name="assignMember" required>
+                <option value="">-Select member-</option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="description" class="sub_title">Description</label>
+            <select id="description" name="description" required>
+                <option value="">-Select description type-</option>
+                <option value="Planning" <%= task.description === 'Planning' ? 'selected' : '' %>>Planning</option>
+                <option value="Development" <%= task.description === 'Development' ? 'selected' : '' %>>Development</option>
+                <option value="Testing" <%= task.description === 'Testing' ? 'selected' : '' %>>Testing</option>
+                <option value="Integration" <%= task.description === 'Integration' ? 'selected' : '' %>>Integration</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="storyPoints" class="sub_title">Story Points</label>
+            <select id="storyPoints" name="storyPoints" required>
+                <option value="1" <%= task.storyPoints == 1 ? 'selected' : '' %>>1</option>
+                <option value="2" <%= task.storyPoints == 2 ? 'selected' : '' %>>2</option>
+                <option value="3" <%= task.storyPoints == 3 ? 'selected' : '' %>>3</option>
+                <option value="4" <%= task.storyPoints == 4 ? 'selected' : '' %>>4</option>
+                <option value="5" <%= task.storyPoints == 5 ? 'selected' : '' %>>5</option>
+                <option value="6" <%= task.storyPoints == 6 ? 'selected' : '' %>>6</option>
+                <option value="7" <%= task.storyPoints == 7 ? 'selected' : '' %>>7</option>
+                <option value="8" <%= task.storyPoints == 8 ? 'selected' : '' %>>8</option>
+                <option value="9" <%= task.storyPoints == 9 ? 'selected' : '' %>>9</option>
+            </select>
+        </div>
+        <div class="add_button">
+            <button type="button" onclick="clearEditing()">Cancel</button>
+            <button type="submit">Confirm</button>
+        </div>
+    </form>
+
+     <!-- Script to dynamically fetch and populate member options -->
+     <script>
         window.onload = function () {
-        teamMemberDropDown();
-
-        function teamMemberDropDown() {
+            // Fetch members from the server
             fetch("/members")
-            .then(response => response.json())
-            .then(data => {
-
-                const memberDropDown = document.getElementById("assignMember");
-                memberDropDown.innerHTML = "";
-
-                // for every task, add its name as an option for the drop down list
-                data.forEach(member => {
-                    const memberOption = document.createElement("option");
-                    memberOption.textContent = member.memberFirstName;
-                    memberDropDown.appendChild(memberOption);
+                .then(response => response.json())
+                .then(data => {
+                    const memberSelect = document.getElementById("assignMember");
+                    // Populate the dropdown with members
+                    data.forEach(member => {
+                        const option = document.createElement("option");
+                        option.value = member.id;
+                        option.textContent = member.memberFirstName;
+                        memberSelect.appendChild(option);
+                    });
                 })
-                .catch(error => console.error("Error fetching members:", error))
-        }
+                .catch(error => console.error("Error fetching members:", error));
+        };
     
 
         function clearEditing() {
-            document.getElementById("edit-task-form").reset()
+            history.back();
         }
     </script>
-
 
 </body>
 </html>

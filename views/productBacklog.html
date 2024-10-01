@@ -34,35 +34,37 @@
     <div class="title">
         <p>Product Backlog</p>
     </div>
+
     <div class="sub-title-grid">
-        <div class="sub_title">
-            <label for="selection"></label>
-            <select name="selection">
-              <option>High Priority</option>
-              <option>Low Priority</option>
-              <option>Recent</option>
-              <option>Front End</option>
-              <option>Back End</option>
-              <option>API</option>
-              <option>Database</option>
-              <option>Framework</option>
-              <option>UI/UX</option>
-              <option>Testing</option>
-            </select>
-        </div>
-
-        <div class="sub_title">
-            <form action="/sortByPriority" method="POST">
-                <button type="submit">Sort by Priority</button>
-            </form>
-        </div>
-
-        <div class="button">
-            <a href="addTask">
-                <button>Add Task</button>
-            </a>
+        <div class="inline-container">
+            <div class="sub_title">
+                <label for="selection"></label>
+                <select name="selection">
+                  <option>High Priority</option>
+                  <option>Low Priority</option>
+                  <option>Recent</option>
+                  <option>Front End</option>
+                  <option>Back End</option>
+                  <option>API</option>
+                  <option>Database</option>
+                  <option>Framework</option>
+                  <option>UI/UX</option>
+                  <option>Testing</option>
+                </select>
+            </div>
+            <div class="sub_title">
+                <form action="/sortByPriority" method="POST">
+                    <button type="submit">Sort by Priority</button>
+                </form>
+            </div>
+            <div class="button">
+                <a href="addTask">
+                    <button>Add Task</button>
+                </a>
+            </div>
         </div>
     </div>
+
 
     <div class="task-grid">
         <% for(let i=0; i<tasks.length; i++){ %>
@@ -98,6 +100,7 @@
                             <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Add to Sprint</button>
                         </form>
                     </td>
+
                     <td>
                         <form action="/editTask" method="GET">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
