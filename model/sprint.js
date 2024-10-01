@@ -1,12 +1,8 @@
 class Sprint{
-    constructor(sprintName, sprintStartDay, sprintStartMonth, sprintStartYear, sprintEndDay, sprintEndMonth, sprintEndYear, sprintStatus, assignMember ){
+    constructor(sprintName, sprintStartDate, sprintEndDate, sprintStatus, assignMember ){
         this.sprintName = sprintName;
-        this.sprintStartDay = sprintStartDay;
-        this.sprintStartMonth = sprintStartMonth;
-        this.sprintStartYear = sprintStartYear;
-        this.sprintEndDay = sprintEndDay;
-        this.sprintEndMonth = sprintEndMonth;
-        this.sprintEndYear = sprintEndYear;
+        this.sprintStartDate = sprintStartDate;
+        this.sprintEndDate = sprintEndDate;
         this.sprintStatus = sprintStatus;
         this.assignMember = assignMember;
     }
