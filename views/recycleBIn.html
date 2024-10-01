@@ -57,7 +57,7 @@
     
                     <tr>
                         <th colspan="2" class="delete-button">
-                            <form action="/deleteTask" method="post">
+                            <form action="/removeDeletedTask" method="post">
                                 <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
                                 <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>
                             </form>
