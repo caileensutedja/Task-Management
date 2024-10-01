@@ -380,6 +380,18 @@ form button {
 }
 
 /* sprint board */
+.row {
+    display: flex; 
+    justify-content: space-between; 
+    gap: 20px; 
+}
+
+.col {
+    flex: 1; 
+    padding: 10px;
+}
+
+
 .sprint-task-grid {
     display: flex;
     flex-direction: column;
