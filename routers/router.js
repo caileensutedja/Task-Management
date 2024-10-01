@@ -206,12 +206,8 @@ router.post('/addSprint', function (req, res) {
 
 	let newSprint = new Sprint(
         reqBody.sprintName,
-        reqBody.sprintStartDay,
-        reqBody.sprintStartMonth,
-        reqBody.sprintStartYear,
-        reqBody.sprintEndDay,
-        reqBody.sprintEndMonth,
-        reqBody.sprintEndYear,
+        reqBody.sprintStartDate,
+        reqBody.sprintEndDate,
         reqBody.sprintStatus,
         reqBody.assignMember);
 
