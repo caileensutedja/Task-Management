@@ -63,9 +63,6 @@
             <label for="assignMember" class="sub_title">Assign Member</label>
             <select id="assignMember" name="assignMember" required>
                 <option value="">-Select member-</option>
-                <% members.forEach(member => { %>
-                    <option value="<%= member.memberFirstName %>" <%= member.memberFirstName === task.assignMember ? 'selected' : '' %>><%= member.memberFirstName %></option>
-                <% }) %>
             </select>
         </div>
 
