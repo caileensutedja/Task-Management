@@ -123,15 +123,15 @@
                     memberOption.textContent = member.memberFirstName;
                     memberDropDown.appendChild(memberOption);
                 })
-            })
-            .catch(error => console.error("Error fetching members:", error))
+                .catch(error => console.error("Error fetching members:", error))
         }
-    }
+    
 
         function clearEditing() {
             document.getElementById("edit-task-form").reset()
         }
     </script>
+
 
 </body>
 </html>
