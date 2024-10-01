@@ -38,8 +38,6 @@ router.get("/archivedTasks", (req, res) => {
     res.render("archivedTasks.html", { tasks: archivedTaskDB });
 });
 
-//editing tasks
-// Route to render the edit task page
 router.get("/editTask", (req, res) => {
     const { taskName } = req.query;
     console.log('Received taskName:', taskName); // Debugging line
@@ -72,7 +70,6 @@ router.post("/editTask", (req, res) => {
 });
 
 
-
 router.get("/login", (req, res) => {
     res.render("login.html");
 });
@@ -95,8 +92,8 @@ router.post('/addTask', function (req, res) {
         reqBody.priority, 
         reqBody.assignMember, 
         reqBody.description, 
-        reqBody.storyPoints
-    );
+        reqBody.status,
+        reqBody.storyPoints);
     
     tasksDB.push(newTask);
 
@@ -146,6 +143,17 @@ router.post("/archiveTask", function (req, res) {
 	res.redirect("/productBacklog");
 });
 
+// updated product backlog after sorting 
+router.post("/sortByPriority", function (req, res) {
+    const priorityRank = {
+        "Urgent": 4,
+        "Important": 3,
+        "Medium": 2,
+        "Low": 1
+    };    
+    tasksDB.sort((a, b) => priorityRank[b.priority] - priorityRank[a.priority]);
+    res.redirect("/productBacklog");
+});
 
 // Route to get the current list of members
 router.get("/members", (req, res) => {
@@ -198,12 +206,8 @@ router.post('/addSprint', function (req, res) {
 
 	let newSprint = new Sprint(
         reqBody.sprintName,
-        reqBody.sprintStartDay,
-        reqBody.sprintStartMonth,
-        reqBody.sprintStartYear,
-        reqBody.sprintEndDay,
-        reqBody.sprintEndMonth,
-        reqBody.sprintEndYear,
+        reqBody.sprintStartDate,
+        reqBody.sprintEndDate,
         reqBody.sprintStatus,
         reqBody.assignMember);
 

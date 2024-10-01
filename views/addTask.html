@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Task</title>
+    <title>Sprint Board</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="/styles.css">   
 </head>            
@@ -26,7 +26,6 @@
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
-            <button class="login-button"><a href="signUp" style="color: white">Sign Up</a></button>
         </div>
     </div>
 
@@ -81,6 +80,7 @@
                     </select>
                 </div>
 
+
                 <div class="form-group">
                     <label for="storyPoints" class="sub_title">Story Points</label>
                     <select name="storyPoints" required>
@@ -94,14 +94,19 @@
                         <option value="7">7</option>
                         <option value="8">8</option>
                         <option value="9">9</option>
-                        
                     </select>
                 </div>
 
                 <div class = "button">
-                    <button type="submit">Confirm</button> <button type="button" onClick="cancel(); return false">Cancel</button>
+                    <button type="submit">Confirm</button> 
                 </div>
+
             </form>
+
+            <div class = "button">
+                <button>Cancel</button>
+            </div>
+
         </div>
         
     <!-- Script to dynamically fetch and populate member options -->
@@ -122,10 +127,6 @@
                 })
                 .catch(error => console.error("Error fetching members:", error));
         };
-
-        function cancel() {
-            history.back();
-        }
     </script>
 </body>
 

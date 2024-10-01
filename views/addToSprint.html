@@ -24,7 +24,6 @@
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
-            <button class="login-button"><a href="signUp" style="color: white">Sign Up</a></button>
         </div>
     </div>
 
@@ -54,11 +53,11 @@
                     </tr>
                     <tr>
                         <th>Start Date</th>
-                        <td><%= sprints[i].sprintStartDay + '/' + sprints[i].sprintStartMonth + '/' + sprints[i].sprintStartYear %></td>
+                        <td><%= sprints[i].sprintStartDate %></td>
                     </tr>
                     <tr>
                         <th>End Date</th>
-                        <td><%= sprints[i].sprintEndDay + '/' + sprints[i].sprintEndMonth + '/' + sprints[i].sprintEndYear %></td>
+                        <td><%= sprints[i].sprintEndDate %></td>
                     </tr>
                     <tr>
                         <th>Sprint Status</th>

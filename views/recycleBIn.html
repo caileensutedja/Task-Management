@@ -26,7 +26,6 @@
         </div>
         <div class="right-section">
             <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
-            <button class="login-button"><a href="signUp" style="color: white">Sign Up</a></button>
         </div>
     </div>
 
@@ -57,16 +56,10 @@
                     </tr>
     
                     <tr>
-                        <th colspan="1" class="delete-button">
-                            <form action="/removeDeletedTask" method="POST">
+                        <th colspan="2" class="delete-button">
+                            <form action="/deleteTask" method="post">
                                 <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                                <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>                           
-                            </form>
-                        </th>
-                        <th>
-                            <form action="/directToEditTask" method="POST">
-                                <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                                <button type="submit" class="edit-btn" value="<%= tasks[i].taskName %>">Edit Task</button>
+                                <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>
                             </form>
                         </th>
                     </tr>
