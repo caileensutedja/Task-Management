@@ -379,17 +379,17 @@ form button {
 
 /* sprint board */
 .row {
-    display: flex; /* Enables the columns to be displayed side by side */
-    justify-content: space-between; /* Adds spacing between columns */
-    gap: 20px; /* Adds a gap between columns (optional) */
+    display: flex; 
+    justify-content: space-between; 
+    gap: 20px; 
 }
 
 .col {
-    flex: 1; /* Makes sure each column takes equal space */
+    flex: 1; 
     padding: 10px;
 }
 
-/* Optional: Ensure the sprint-task-grid remains stacked vertically inside each column */
+
 .sprint-task-grid {
     display: flex;
     flex-direction: column;
