@@ -124,7 +124,6 @@ router.post("/sortByPriority", function (req, res) {
         "Low": 1
     };    
     tasksDB.sort((a, b) => priorityRank[b.priority] - priorityRank[a.priority]);
-
     res.redirect("/productBacklog");
 });
 
