@@ -39,8 +39,36 @@ router.get("/archivedTasks", (req, res) => {
 });
 
 router.get("/editTask", (req, res) => {
-    res.render("editTask.html");
+    const { taskName } = req.query;
+    console.log('Received taskName:', taskName); // Debugging line
+    const task = tasksDB.find(t => t.taskName === taskName);
+    if (task) {
+        console.log('Task found:', task); // Debugging line
+        res.render("editTask.html", { task, members });
+    } else {
+        console.log('Task not found'); // Debugging line
+        res.status(404).send('Task not found');
+    }
 });
+
+// Route to handle the form submission and update the task
+router.post("/editTask", (req, res) => {
+    const { originalTaskName, taskName, taskType, priority, assignMember, description, status, storyPoints } = req.body;
+    const task = tasksDB.find(t => t.taskName === originalTaskName);
+    if (task) {
+        task.taskName = taskName;
+        task.taskType = taskType;
+        task.priority = priority;
+        task.assignMember = assignMember;
+        task.description = description;
+        task.status = status;
+        task.storyPoints = storyPoints;
+        res.redirect("/productBacklog");
+    } else {
+        res.status(404).send('Task not found');
+    }
+});
+
 
 router.get("/login", (req, res) => {
     res.render("login.html");
@@ -178,12 +206,8 @@ router.post('/addSprint', function (req, res) {
 
 	let newSprint = new Sprint(
         reqBody.sprintName,
-        reqBody.sprintStartDay,
-        reqBody.sprintStartMonth,
-        reqBody.sprintStartYear,
-        reqBody.sprintEndDay,
-        reqBody.sprintEndMonth,
-        reqBody.sprintEndYear,
+        reqBody.sprintStartDate,
+        reqBody.sprintEndDate,
         reqBody.sprintStatus,
         reqBody.assignMember);
 
@@ -213,14 +237,36 @@ router.post("/sprintBoard", (req, res) => {
     let sprintName = req.body.sprintName;
 
 
-    sprintTasks = []
+    sprintTasks = [];
+    backlogTasks = [];
+    todoTasks = [];
+    doingTasks = [];
+    doneTasks = [];
+    archivedTasks = [];
     for (let i = 0; i < tasksDB.length; i++){
         if (tasksDB[i].sprint === sprintName){
             sprintTasks.push(tasksDB[i])
         }
-
     }
-    res.render("sprintBoard.html", { tasksList: sprintTasks }); // information to be passed through here, change the inside stuff in {}
+    for (let i = 0; i < sprintTasks.length; i++){
+        if (tasksDB[i].sprintColumn === "TODO"){
+            todoTasks.push(sprintTasks[i])
+        }
+        else if (tasksDB[i].sprintColumn === "DOING"){
+            doingTasks.push(sprintTasks[i])
+        }
+        else if (tasksDB[i].sprintColumn === "DONE"){
+            doneTasks.push(sprintTasks[i])
+        }
+        else if (tasksDB[i].sprintColumn === "ARCHIVED"){
+            archivedTasks.push(sprintTasks[i])
+        }
+        else{
+            backlogTasks.push(sprintTasks[i])
+        }
+    }
+    console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
+    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
 
     
     
@@ -234,10 +280,14 @@ router.post("/directToAddToSprint", (req, res) => {
 router.post("/addToSprint", (req, res) => {
     let taskName = req.body.taskName;
     let sprintName = req.body.sprintName
+    console.log({taskName});
+    console.log({sprintName});
+    console.log({"length":tasksDB.length});
     for (let i = 0; i < tasksDB.length; i++){
-        if (tasksDB[i].name === taskName){
-            tasksDB[i].sprint = sprintName
-            tasksDB[i].sprintColumn = "Backlog"
+        console.log({"Task name": tasksDB[i].taskName});
+        if (tasksDB[i].taskName === taskName){
+            tasksDB[i].sprint = sprintName;
+            tasksDB[i].sprintColumn = "BACKLOG";
         }
 
     }
