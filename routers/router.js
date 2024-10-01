@@ -233,14 +233,36 @@ router.post("/sprintBoard", (req, res) => {
     let sprintName = req.body.sprintName;
 
 
-    sprintTasks = []
+    sprintTasks = [];
+    backlogTasks = [];
+    todoTasks = [];
+    doingTasks = [];
+    doneTasks = [];
+    archivedTasks = [];
     for (let i = 0; i < tasksDB.length; i++){
         if (tasksDB[i].sprint === sprintName){
             sprintTasks.push(tasksDB[i])
         }
-
     }
-    res.render("sprintBoard.html", { tasksList: sprintTasks }); // information to be passed through here, change the inside stuff in {}
+    for (let i = 0; i < sprintTasks.length; i++){
+        if (tasksDB[i].sprintColumn === "TODO"){
+            todoTasks.push(sprintTasks[i])
+        }
+        else if (tasksDB[i].sprintColumn === "DOING"){
+            doingTasks.push(sprintTasks[i])
+        }
+        else if (tasksDB[i].sprintColumn === "DONE"){
+            doneTasks.push(sprintTasks[i])
+        }
+        else if (tasksDB[i].sprintColumn === "ARCHIVED"){
+            archivedTasks.push(sprintTasks[i])
+        }
+        else{
+            backlogTasks.push(sprintTasks[i])
+        }
+    }
+    console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
+    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
 
     
     
@@ -254,10 +276,14 @@ router.post("/directToAddToSprint", (req, res) => {
 router.post("/addToSprint", (req, res) => {
     let taskName = req.body.taskName;
     let sprintName = req.body.sprintName
+    console.log({taskName});
+    console.log({sprintName});
+    console.log({"length":tasksDB.length});
     for (let i = 0; i < tasksDB.length; i++){
-        if (tasksDB[i].name === taskName){
-            tasksDB[i].sprint = sprintName
-            tasksDB[i].sprintColumn = "Backlog"
+        console.log({"Task name": tasksDB[i].taskName});
+        if (tasksDB[i].taskName === taskName){
+            tasksDB[i].sprint = sprintName;
+            tasksDB[i].sprintColumn = "BACKLOG";
         }
 
     }

@@ -38,152 +38,72 @@
         <div class="row">
             <div class="col">
                 <h2 class="sub_title">Backlog</h2>
-                <div class="sprint-task-grid">
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
+                <% backlogTasks.forEach(function(task) { %>
+                    <div class="sprint-task-grid">
+                        <div class="task-box">
+                            <span>Task: <%= task.taskName %></span><br>
+                            <span>Tag: <%= task.taskType %></span><br>
+                            <span>Story Points: <%= task.storyPoints %></span><br>
+                            <span>Priority: <%= task.priority %></span><br>
+                        </div>
                     </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                </div>
+                <% }); %>
             </div>
     
             <div class="col">
                 <h2 class="sub_title">To Do</h2>
-                <div class="sprint-task-grid">
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
+                <% todoTasks.forEach(function(task) { %>
+                    <div class="sprint-task-grid">
+                        <div class="task-box">
+                            <span>Task: <%= task.taskName %></span><br>
+                            <span>Tag: <%= task.taskType %></span><br>
+                            <span>Story Points: <%= task.storyPoints %></span><br>
+                            <span>Priority: <%= task.priority %></span><br>
+                        </div>
                     </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                </div>
+                <% }); %>
             </div>
     
             <div class="col">
                 <h2 class="sub_title">Doing</h2>
-                <div class="sprint-task-grid">
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
+                <% doingTasks.forEach(function(task) { %>
+                    <div class="sprint-task-grid">
+                        <div class="task-box">
+                            <span>Task: <%= task.taskName %></span><br>
+                            <span>Tag: <%= task.taskType %></span><br>
+                            <span>Story Points: <%= task.storyPoints %></span><br>
+                            <span>Priority: <%= task.priority %></span><br>
+                        </div>
                     </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                </div>
+                <% }); %>
             </div>
     
             <div class="col">
                 <h2 class="sub_title">Done</h2>
-                <div class="sprint-task-grid">
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
+                <% doneTasks.forEach(function(task) { %>
+                    <div class="sprint-task-grid">
+                        <div class="task-box">
+                            <span>Task: <%= task.taskName %></span><br>
+                            <span>Tag: <%= task.taskType %></span><br>
+                            <span>Story Points: <%= task.storyPoints %></span><br>
+                            <span>Priority: <%= task.priority %></span><br>
+                        </div>
                     </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                </div>
+                <% }); %>
             </div>
     
             <div class="col">
                 <h2 class="sub_title">Archived</h2>
-                <div class="sprint-task-grid">
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
+                <% archivedTasks.forEach(function(task) { %>
+                    <div class="sprint-task-grid">
+                        <div class="task-box">
+                            <span>Task: <%= task.taskName %></span><br>
+                            <span>Tag: <%= task.taskType %></span><br>
+                            <span>Story Points: <%= task.storyPoints %></span><br>
+                            <span>Priority: <%= task.priority %></span><br>
+                        </div>
                     </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                    <div class="task_box">
-                        <span>Task:</span><br>
-                        <span>Tag:</span><br>
-                        <span>Story Points:</span><br>
-                        <span>Priority:</span><br>
-                    </div>
-                </div>
+                <% }); %>
             </div>
             <div class = "board_button">
                 <a href="sprintBacklog">
