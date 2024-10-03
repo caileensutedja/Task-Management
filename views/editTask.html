@@ -61,12 +61,13 @@
         <div class="form-group">
             <label for="assignMember" class="sub_title">Assign Member</label>
             <select id="assignMember" name="assignMember" required>
-                <option value="option">member</option>
-                <!-- <% members.forEach(member => { %>
+                <% members.forEach(member => { %>
                     <option value="<%= member.memberFirstName %>" <%= member.memberFirstName === task.assignMember ? 'selected' : '' %>><%= member.memberFirstName %></option>
-                <% }) %> -->
+                <% }) %>
             </select>
         </div>
+
+
 
         <div class="form-group">
             <label for="description" class="sub_title">Description</label>
