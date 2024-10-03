@@ -77,13 +77,14 @@
                     <td><%= tasks[i].taskType %></td>
                 </tr>
                 <tr>
-                    <th>Story Points</th>
-                    <td><%= tasks[i].storyPoints %></td>
+                    <th>Member</th>
+                    <td><%= member[tasks[i].assignMember - 1].memberUsername %></td>
                 </tr>
                 <tr>
-                    <th>Priority</th>
-                    <td><%= tasks[i].priority %></td>
+                    <th>Description</th>
+                    <td><%= tasks[i].description %></td>
                 </tr>
+                
                 <tr>
             
                     <td>
