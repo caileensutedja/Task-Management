@@ -14,8 +14,9 @@ var currentEditingTaskName;
 
 router.use(bodyParser.json())
 let sprintsDB = []
+
 router.get("/productBacklog", (req, res) => {
-    res.render("productBacklog.html", { tasks: tasksDB });
+    res.render("productBacklog.html", { tasks: tasksDB, member: members});
 });
 
 router.get("/sprintBacklog", (req, res) => {
