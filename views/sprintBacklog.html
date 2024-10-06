@@ -63,7 +63,22 @@
                         <th>Sprint Status</th>
                         <td><%= sprints[i].sprintStatus%></td>
                     </tr>
-
+                    
+                    <tr>
+                        <td>
+                            <form action="/deleteSprint" method="POST" class="inline-form">
+                                <input type="hidden" name="sprintName" value="<%= sprints[i].sprintName %>">
+                                <button type="submit" class="delete-btn"><i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <form action="/editSprint" method="GET">
+                                <input type="hidden" name="sprintName" value="<%= sprints[i].sprintName %>">
+                                <button type="submit" class="edit-btn">Edit Sprint</button>
+                            </form>
+                        </td>
+                    </tr>
                 </table>
             </form>
             
