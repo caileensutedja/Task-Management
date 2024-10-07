@@ -253,46 +253,20 @@ router.post("/editSprint", (req, res) => {
         res.status(404).send('Sprint not found'); 
     }
 });
-router.post("/deleteSprint", (req, res) => {
-    const { sprintName } = req.body;
+router.post("/deleteSprint", function (req, res) {
+    let sprintName = req.body.sprintName;
+    console.log('Sprint to delete forever:', sprintName);
 
-    // Find index of the sprint to delete
-    const sprintIndex = sprintsDB.findIndex(s => s.sprintName === sprintName);
-    if (sprintIndex !== -1) {
-        // Remove the sprint from the array
-        sprintsDB.splice(sprintIndex, 1);
-        console.log('Sprint deleted successfully');
-        res.redirect("/sprints"); // Redirect to the sprints list page after deletion
-    } else {
-        console.log('Sprint not found');
-        res.status(404).send("Sprint not found");
+    // Assuming you have a similar data structure for sprints
+    for (let i = 0; i < sprintsDB.length; i++) {
+        if (sprintsDB[i].sprintName === sprintName) {
+            sprintsDB.splice(i, 1); // Remove the sprint permanently
+            break;
+        }
     }
+    // Redirect back to the sprint backlog page after deletion
+    res.redirect("/sprintBacklog");
 });
-// router.post("/deleteSprint", function (req, res) {
-//     let sprintName = req.body.sprintName;
-//     console.log('Sprint to delete:', sprintName);
-
-//     const sprintIndex = sprintsDB.findIndex(s => s.sprintName === sprintName);
-//     if (sprintIndex !== -1) {
-//         sprintsDB.splice(sprintIndex, 1);
-//         res.redirect("/sprintBacklog");
-//     } else {
-//         res.status(404).send('Sprint not found');
-//     }
-// });
-// router.post("/deleteSprint", function (req, res) {
-//     let sprintName = req.body.sprintName;
-//     console.log('Sprint to delete:', sprintName);
-
-//     for (let i = 0; i < sprintsDB.length; i++) {
-// 		if (sprintsDB[i].sprintName === sprintName) {
-//             // deletedTasksDB.push(tasksDB[i])
-// 			sprintsDB.splice(i, 1);
-// 			break;
-// 		}
-//     }
-// 	res.redirect("/sprintBacklog");
-// });
 
 router.post("/sprintBoard", (req, res) => {
     let sprintName = req.body.sprintName;
