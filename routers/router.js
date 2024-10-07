@@ -267,7 +267,7 @@ router.post("/sprintBoard", (req, res) => {
         }
     }
     console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
-    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
+    res.render("sprintBoard.html", { sprintTasks,backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
 
     
     
