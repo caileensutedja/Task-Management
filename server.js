@@ -14,6 +14,13 @@ const PORT_NUMBER = 8888;
 
 app.use(cookieParser());
 
+app.use((req, res, next) => {
+    res.locals.isLoggedIn = req.cookies.isLoggedIn || false; // Default to false if not logged in
+    res.locals.userRole = req.cookies.userRole || 'guest';   // Default to 'guest' if no role
+
+    next(); // Move on to the next middleware or route handler
+});
+
 app.use(express.static("node_modules/bootstrap/dist/css"));
 app.use(express.static(PUBLIC_PATH));
 app.use(express.urlencoded({ extended: true }));

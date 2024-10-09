@@ -26,14 +26,9 @@ router.use(bodyParser.json())
 let sprintsDB = []
 
 router.get("/productBacklog", (req, res) => {
-    const isLoggedIn = req.cookies.isLoggedIn || false; // Default to false if cookie not set
-    const userRole = req.cookies.userRole || 'guest';   // Default to 'guest' if cookie not set
-
     res.render('productBacklog.html', {
         tasks: tasksDB,
         member: members,
-        isLoggedIn: isLoggedIn,
-        userRole: userRole
     });
 });
 
@@ -111,14 +106,14 @@ router.post("/login", (req, res) => {
 });
 
 router.get("/logout", (req, res) => {
-    req.session.destroy((err) => {
-        if (err) {
-            return res.redirect("/");
-        }
-        res.clearCookie("connect.sid"); // Clear the session cookie
-        res.redirect("/login");
-    });
+    // Clear cookies related to login state
+    res.clearCookie("isLoggedIn");
+    res.clearCookie("userRole");
+
+    // Redirect to home or login page after clearing cookies
+    res.redirect("/productBacklog");
 });
+
 
 router.get("/signup", (req, res) => {
     res.render("signup.html");
