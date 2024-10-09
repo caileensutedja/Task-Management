@@ -17,14 +17,29 @@
             </a>
         </div>
         <div class="middle-section">
-            <a href="productBacklog">Product Backlog</a>
-            <a href="sprintBacklog">Sprint Backlog</a>
-            <a href="addTask">Add Task</a>
-            <a href="recycleBin">Recycle Bin</a>
-            <a href="archivedTasks">Archive</a>
+            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <% if (userRole === 'admin') { %>
+                    <!-- Admin-specific pages -->
+                    <a href="productBacklog">Product Backlog</a>
+                    <a href="sprintBacklog">Sprint Backlog</a>
+                    <a href="addTask">Add Task</a>
+                    <a href="recycleBin">Recycle Bin</a>
+                    <a href="archivedTasks">Archive</a>
+
+                <% } else { %>
+                    <!-- Member-specific pages -->
+                    <a href="/myTasks">My Tasks</a>
+                <% } %>
+            <% } %>
         </div>
         <div class="right-section">
-            <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <!-- Show a logout button if the user is logged in -->
+                <button class="logout-button"><a href="/logout" style="color: white">Log Out</a></button>
+            <% } else { %>
+                <!-- Show login if user is not logged in -->
+                <button class="login-button"><a href="/login" style="color: white">Log In</a></button>
+            <% } %>
         </div>
     </div>
 

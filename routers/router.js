@@ -8,14 +8,33 @@ const Sprint = require("../model/sprint")
 // local task database
 let tasksDB = []
 let deletedTasksDB = []
-let members = []
+// NOTE: testing use
+newMember = {
+    id: 1, 
+    memberFirstName: "sam",
+    memberMiddleName: "",
+    memberLastName: "sam",
+    memberUsername: "sam",
+    memberEmail: "sam@gmail.com",
+    memberPassword: "12345",
+    isAdmin: false
+};
+let members = [newMember]
 let archivedTaskDB = []
 
 router.use(bodyParser.json())
 let sprintsDB = []
 
 router.get("/productBacklog", (req, res) => {
-    res.render("productBacklog.html", { tasks: tasksDB, member: members});
+    const isLoggedIn = req.cookies.isLoggedIn || false; // Default to false if cookie not set
+    const userRole = req.cookies.userRole || 'guest';   // Default to 'guest' if cookie not set
+
+    res.render('productBacklog.html', {
+        tasks: tasksDB,
+        member: members,
+        isLoggedIn: isLoggedIn,
+        userRole: userRole
+    });
 });
 
 router.get("/sprintBacklog", (req, res) => {
@@ -72,6 +91,33 @@ router.post("/editTask", (req, res) => {
 
 router.get("/login", (req, res) => {
     res.render("login.html");
+});
+
+router.post("/login", (req, res) => {
+    const { email, password } = req.body;
+
+    const member = members.find(m => m.memberEmail === email);
+
+    // Check if member exists and password matches
+    if (member && member.memberPassword === password) {
+        res.cookie('isLoggedIn', true, { httpOnly: true }); // Set cookie for logged in status
+        res.cookie('userRole', 'admin', { httpOnly: true }); // Set cookie for user role
+
+        res.redirect("/productBacklog"); 
+    } else {
+        // Authentication failed
+        res.render("login.html", { error: "Invalid email or password." });
+    }
+});
+
+router.get("/logout", (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            return res.redirect("/");
+        }
+        res.clearCookie("connect.sid"); // Clear the session cookie
+        res.redirect("/login");
+    });
 });
 
 router.get("/signup", (req, res) => {
@@ -174,7 +220,8 @@ router.post("/add-member", (req, res) => {
         memberLastName: newMemberLastName,
         memberUsername: newMemberFirstName,
         memberEmail: newMemberEmail,
-        memberPassword: newMemberPassword
+        memberPassword: newMemberPassword,
+        isAdmin: false
     };
     members.push(newMember);
     res.redirect("/admin");

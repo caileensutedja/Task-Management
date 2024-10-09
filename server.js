@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const ejs = require("ejs");
 
+const cookieParser = require('cookie-parser');
 
 let router = require("./routers/router");
 
@@ -10,6 +11,8 @@ const PUBLIC_PATH = path.join(__dirname, "public");
 let app = express();
 
 const PORT_NUMBER = 8888;
+
+app.use(cookieParser());
 
 app.use(express.static("node_modules/bootstrap/dist/css"));
 app.use(express.static(PUBLIC_PATH));
