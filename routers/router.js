@@ -219,18 +219,52 @@ router.post('/addSprint', function (req, res) {
 	res.redirect("/sprintBacklog");
 })
 
+router.get("/editSprint", (req, res) => {
+    const { sprintName } = req.query; 
+    console.log('Received sprintName:', sprintName);
+
+    const sprint = sprintsDB.find(s => s.sprintName === sprintName); 
+
+    if (sprint) {
+        console.log('Sprint found:', sprint); // Debugging line
+        res.render("editSprint.html", { sprint, members }); 
+    } else {
+        console.log('Sprint not found'); // Debugging line
+        res.status(404).send('Sprint not found'); 
+    }
+});
+
+router.post("/editSprint", (req, res) => {
+    const { originalSprintName, sprintName, sprintStartDate, sprintEndDate, sprintStatus, assignMember } = req.body;
+
+    // Find the original sprint in the database
+    const sprint = sprintsDB.find(s => s.sprintName === originalSprintName);
+
+    if (sprint) {
+        sprint.sprintName = sprintName;
+        sprint.sprintStartDate = sprintStartDate;
+        sprint.sprintEndDate = sprintEndDate;
+        sprint.sprintStatus = sprintStatus;
+        sprint.assignMember = assignMember;
+
+        res.redirect("/sprintBacklog"); 
+    } else {
+        res.status(404).send('Sprint not found'); 
+    }
+});
 router.post("/deleteSprint", function (req, res) {
     let sprintName = req.body.sprintName;
-    console.log('Sprint to delete:', sprintName);
+    console.log('Sprint to delete forever:', sprintName);
 
+    // Assuming you have a similar data structure for sprints
     for (let i = 0; i < sprintsDB.length; i++) {
-		if (sprintsDB[i].sprintName === sprintName) {
-            // deletedTasksDB.push(tasksDB[i])
-			sprintsDB.splice(i, 1);
-			break;
-		}
+        if (sprintsDB[i].sprintName === sprintName) {
+            sprintsDB.splice(i, 1); // Remove the sprint permanently
+            break;
+        }
     }
-	res.redirect("/sprintBacklog");
+    // Redirect back to the sprint backlog page after deletion
+    res.redirect("/sprintBacklog");
 });
 
 router.post("/sprintBoard", (req, res) => {
