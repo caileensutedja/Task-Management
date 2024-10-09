@@ -90,11 +90,13 @@
                     data.forEach(member => {
                         const span = document.createElement("div");
                         const listElement = document.createElement("li");
+
                         const option = document.createElement("input");
                         option.type = "checkbox";
-                        option.id = "member";
+                        option.id = member.memberFirstName;
                         option.value = member.memberFirstName;
                         option.className = "list-input";
+                        option.name = "assignMember"
                         const label = document.createElement("label");
                         label.innerHTML = member.memberFirstName;
                         label.htmlFor = option.id;
