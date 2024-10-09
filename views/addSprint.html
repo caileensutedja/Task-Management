@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -65,22 +65,52 @@
                 </select>
             </div>
 
-            <div class="form-group">
-                <label for="assignMember" class="sub_title">Assign member</label>
-                <select name="assignMember" id="assignMember" required>
-                    <option value="">-Select member-</option>
-                    <option value="asdf">an option</option>
-                </select>
+            <div>
+                <label for="assignMember" class="sub_title">Assign Member</label>
+                <ul id="assignMember" name="assignMember">
+                </ul>
             </div>
 
             <div class = "button">
                 <button type="submit">Confirm</button> 
             </div>
-
+            <div class = "button">
+                <button onClick="clear()">Cancel</button>
+            </div>
         </form>
-
-        <div class = "button">
-            <button>Cancel</button>
-        </div>
-
     </div>
+    <script>
+        window.onload = function () {
+            // Fetch members from the server
+            fetch("/members")
+                .then(response => response.json())
+                .then(data => {
+                    const memberSelect = document.getElementById("assignMember");
+                    // Populate the dropdown with members
+                    data.forEach(member => {
+                        const span = document.createElement("div");
+                        const listElement = document.createElement("li");
+                        const option = document.createElement("input");
+                        option.type = "checkbox";
+                        option.id = "member";
+                        option.value = member.memberFirstName;
+                        option.className = "list-input";
+                        const label = document.createElement("label");
+                        label.innerHTML = member.memberFirstName;
+                        label.htmlFor = option.id;
+                        span.className = "inline";
+
+                        label.appendChild(option);
+                        span.appendChild(label);
+                        listElement.appendChild(span);
+                        listElement.style.listStyle = "none";
+                        memberSelect.appendChild(listElement);
+                    });
+                })
+                .catch(error => console.error("Error fetching members:", error));
+        };
+        function clear() {
+            history.back();
+        }
+    </script>
+</body>

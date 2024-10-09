@@ -284,6 +284,12 @@ form input {
     border-radius: 5px;
 }
 
+.list-input {
+    width: unset;
+    margin: 15px;
+    vertical-align: middle;
+}
+
 form button {
     display: block;
     margin: 10px auto;

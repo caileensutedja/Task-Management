@@ -4,7 +4,7 @@ class Sprint{
         this.sprintStartDate = sprintStartDate;
         this.sprintEndDate = sprintEndDate;
         this.sprintStatus = sprintStatus;
-        this.assignMember = assignMember;
+        this.assignMember = assignMember; //assignMember input should be list (even if single member)
     }
 }
 

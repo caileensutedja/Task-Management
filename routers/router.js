@@ -10,7 +10,6 @@ let tasksDB = []
 let deletedTasksDB = []
 let members = []
 let archivedTaskDB = []
-var currentEditingTaskName;
 
 router.use(bodyParser.json())
 let sprintsDB = []
@@ -20,11 +19,11 @@ router.get("/productBacklog", (req, res) => {
 });
 
 router.get("/sprintBacklog", (req, res) => {
-    res.render("sprintBacklog.html", { sprints: sprintsDB});
+    res.render("sprintBacklog.html", { sprints: sprintsDB, member: members});
 });
 
 router.get("/sprintBoard", (req, res) => {
-    res.render("sprintBoard.html");
+    res.render("sprintBoard.html", { sprints: sprintsDB, member: members});
 });
 
 router.get("/admin", (req, res) => {
@@ -199,7 +198,7 @@ router.post("/reset-password", (req, res) => {
 
 //add Sprint
 router.get("/addSprint", (req, res) => {
-    res.render("addSprint.html");
+    res.render("addSprint.html", { sprints: sprintsDB, member: members});
 });
 
 router.post('/addSprint', function (req, res) {
@@ -267,10 +266,7 @@ router.post("/sprintBoard", (req, res) => {
         }
     }
     console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
-    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
-
-    
-    
+    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks,member: members }); // information to be passed through here, change the inside stuff in {}  
 });
 
 router.post("/directToAddToSprint", (req, res) => {
@@ -292,7 +288,15 @@ router.post("/addToSprint", (req, res) => {
         }
 
     }
-    res.redirect("/productBacklog");
+    res.redirect("/sprintBacklog");
 });
+
+router.post("/updateTimeSpent", (req, res) => {
+    let newHours = req.body.memberHours;
+    let taskName = req.body.taskName;
+    const task = tasksDB.find(t => t.taskName === taskName);
+    task.timeSpent += parseInt(newHours);
+    res.redirect("/sprintBoard")
+})
 
 module.exports = router;
