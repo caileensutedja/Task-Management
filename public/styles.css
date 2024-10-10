@@ -191,7 +191,7 @@ img {
     right: 0;
     bottom: 0;
     border-radius: 20px; /* Match the border radius of the task box */
-    border: 2px solid transparent; /* Default transparent border */
+    border: 3px solid transparent; /* Default transparent border */
     pointer-events: none; /* Ensure it doesn't interfere with content */
 }
 
@@ -266,7 +266,7 @@ img {
 }
 
 .task-box.important::before {
-    border-color: #811311;
+    border-color: #b9120f;
 }
 
 .task-box.medium::before { 
