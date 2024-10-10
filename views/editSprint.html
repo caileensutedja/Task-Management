@@ -42,7 +42,6 @@
     <div class="title">
         <p>Edit Sprint</p>
     </div>
-   
     <form action="/editSprint" method="POST" class="container" id="edit-sprint-form">
         <input type="hidden" name="originalSprintName" value="<%= sprint.sprintName %>" required>
 
@@ -76,10 +75,14 @@
             </ul>
         </div>
 
-        <div class="add_button">
-            <button type="button" onclick="clearEditing()">Cancel</button>
-            <button type="submit">Confirm</button>
+        <div class = "button">
+            <button type="submit">Confirm</button> 
         </div>
+        
+    
+    <div class = "button">
+        <button onClick="history.back()">Cancel</button>
+    </div>
     </form>
 
     <script>
