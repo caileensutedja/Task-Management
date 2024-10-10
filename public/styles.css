@@ -247,6 +247,15 @@ img {
     text-align: center;
 }
 
+.dot {
+    height: 20px;
+    width: 2px;
+    border-radius: 50%;
+    display: inline-block;
+    text-align: right;
+  }
+
+
 
 /* login and admin css */
 #login-box {

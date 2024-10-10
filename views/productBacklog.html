@@ -82,6 +82,8 @@
                 <tr>
                     <th>Task</th>
                     <td><%= tasks[i].taskName %></td>
+                    <td class="dot" style="background-color: <% if (tasks[i].priority === 'Urgent') { %>#ff0400<% } else if (tasks[i].priority === 'Important') { %>#bb1c1a<% } else if (tasks[i].priority === 'Medium') { %>#ffe94d<% } else { %>#40aeff<% } %>;">
+                    </td>
                 </tr>
                 <tr>
                     <th>Tag</th>
@@ -96,6 +98,11 @@
                     <th>Description</th>
                     <td><%= tasks[i].description %></td>
                 </tr>
+                <tr>
+                    <th>Member</th>
+                    <td><%= member[tasks[i].assignMember - 1].memberUsername %></td>
+                </tr>
+                
                 
                 <tr>
             
