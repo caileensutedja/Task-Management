@@ -25,7 +25,7 @@ let archivedTaskDB = []
 
 //TESTING STUFF REMEMBER TO REMOVE
 // Create a new task instance for testing
-const newTask = new Task('test', 'User story', 'Urgent', '1', 'Development', undefined);
+const newTask = new Task('test', 'User story', 'API', 'Urgent', '1', 'Development', undefined);
 const newMember = {
     id: members.length + 1, 
     memberFirstName: 'abbie',
@@ -92,11 +92,12 @@ router.get("/editTask", (req, res) => {
 
 // Route to handle the form submission and update the task
 router.post("/editTask", (req, res) => {
-    const { originalTaskName, taskName, taskType, priority, assignMember, description, status, storyPoints } = req.body;
+    const { originalTaskName, taskName, taskType, tag, priority, assignMember, description, status, storyPoints } = req.body;
     const task = tasksDB.find(t => t.taskName === originalTaskName);
     if (task) {
         task.taskName = taskName;
         task.taskType = taskType;
+        task.tag = tag;
         task.priority = priority;
         task.assignMember = assignMember;
         task.description = description;
@@ -162,6 +163,7 @@ router.post('/addTask', function (req, res) {
 	let newTask = new Task(
         reqBody.taskName, 
         reqBody.taskType, 
+        reqBody.tag, 
         reqBody.priority, 
         reqBody.assignMember, 
         reqBody.description, 
