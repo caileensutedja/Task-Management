@@ -109,7 +109,6 @@ router.post("/editTask", (req, res) => {
     }
 });
 
-
 router.get("/login", (req, res) => {
     res.render("login.html");
 });
