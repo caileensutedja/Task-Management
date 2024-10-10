@@ -9,6 +9,17 @@ const Sprint = require("../model/sprint")
 let tasksDB = []
 let deletedTasksDB = []
 // NOTE: testing use
+admin = {
+    id: 0, 
+    memberFirstName: "",
+    memberMiddleName: "",
+    memberLastName: "admin",
+    memberUsername: "admin12345",
+    memberEmail: "admin@gmail.com",
+    memberPassword: "12345",
+    isAdmin: true
+}
+
 newMember = {
     id: 1, 
     memberFirstName: "sam",
@@ -19,7 +30,7 @@ newMember = {
     memberPassword: "12345",
     isAdmin: false
 };
-let members = [newMember]
+let members = [admin]
 let archivedTaskDB = []
 
 router.use(bodyParser.json())
@@ -89,9 +100,9 @@ router.get("/login", (req, res) => {
 });
 
 router.post("/login", (req, res) => {
-    const { email, password } = req.body;
+    const { username, password } = req.body;
 
-    const member = members.find(m => m.memberEmail === email);
+    const member = members.find(m => m.memberUsername === username);
 
     // Check if member exists and password matches
     if (member && member.memberPassword === password) {
@@ -101,7 +112,8 @@ router.post("/login", (req, res) => {
         res.redirect("/productBacklog"); 
     } else {
         // Authentication failed
-        res.render("login.html", { error: "Invalid email or password." });
+        const error = "Invalid credentials"; // Example error
+        res.redirect(`/?error=${encodeURIComponent(error)}`);
     }
 });
 

@@ -43,7 +43,7 @@ app.listen(PORT_NUMBER, () => {
  * @param {Object} res - The response object.
  */
 app.get('', function (req, res) {
-    res.sendFile(path.join(VIEWS_PATH, "index.html"));
+    res.sendFile(path.join(VIEWS_PATH, "login.html"));
 });
 
 app.get('/styles.css', function (req, res) {
