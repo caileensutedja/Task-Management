@@ -172,6 +172,7 @@ img {
 }
 
 .task-box {
+    position: relative;
     width: 100%; 
     margin-bottom: 20px; 
     border-radius: 20px; 
@@ -179,6 +180,19 @@ img {
     padding: 15px; 
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
     border-style: none;
+    overflow: hidden;
+    
+}
+.task-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px; /* Match the border radius of the task box */
+    border: 2px solid transparent; /* Default transparent border */
+    pointer-events: none; /* Ensure it doesn't interfere with content */
 }
 
 .task-box th, .task-box td {
@@ -189,7 +203,7 @@ img {
 .task-box th {
     width: 30%;
     font-weight: bold;
-    background-color: f8f9fa;
+    background-color: #f8f9fa;
     color: #ff86b3; 
 }
 
@@ -247,13 +261,21 @@ img {
     text-align: center;
 }
 
-.dot {
-    height: 20px;
-    width: 2px;
-    border-radius: 50%;
-    display: inline-block;
-    text-align: right;
-  }
+.task-box.urgent::before {
+    border-color: #ff0400;
+}
+
+.task-box.important::before {
+    border-color: #811311;
+}
+
+.task-box.medium::before { 
+    border-color: #ffe733;
+}
+
+.task-box.low::before {
+    border-color: #40aeff;
+}
 
 
 

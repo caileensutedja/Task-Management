@@ -78,11 +78,10 @@
 
     <div class="task-grid">
         <% for(let i=0; i<tasks.length; i++){ %>
-            <table class="task-box">
+            <table class="task-box <%= tasks[i].priority.toLowerCase() %>">
                 <tr>
                     <th>Task</th>
                     <td><%= tasks[i].taskName %></td>
-                    <td class="dot" style="background-color: <% if (tasks[i].priority === 'Urgent') { %>#ff0400<% } else if (tasks[i].priority === 'Important') { %>#bb1c1a<% } else if (tasks[i].priority === 'Medium') { %>#ffe94d<% } else { %>#40aeff<% } %>;">
                     </td>
                 </tr>
                 <tr>
