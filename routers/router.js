@@ -137,7 +137,7 @@ router.get("/logout", (req, res) => {
     res.clearCookie("userRole");
 
     // Redirect to home or login page after clearing cookies
-    res.redirect("/productBacklog");
+    res.redirect("/");
 });
 
 
