@@ -54,14 +54,14 @@
             <div class="form-group">
                 <label for="sprintStartDay" class="sub_title">Sprint Start Date</label>
                 <div>
-                    <input type="date" name="sprintStartDate" required>
+                    <input type="date" id="sprintStartDate" name="sprintStartDate" required>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="sprintEndDay" class="sub_title">Sprint End Date</label>
                 <div>
-                    <input type="date" name="sprintEndDate" required>
+                    <input type="date" id="sprintEndDate" name="sprintEndDate" required>
                 </div>
             </div>
 
@@ -125,5 +125,16 @@
         function clear() {
             history.back();
         }
+         // Validating the start and end dates
+         document.querySelector('form').addEventListener('submit', function(event) {
+            const startDate = new Date(document.getElementById('sprintStartDate').value);
+            const endDate = new Date(document.getElementById('sprintEndDate').value);
+
+            if (endDate <= startDate) {
+                alert("Sprint end date must be after the Sprint start date.");
+                event.preventDefault(); // Prevent form submission
+            }
+        });
+
     </script>
 </body>

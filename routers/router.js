@@ -9,7 +9,7 @@ const Sprint = require("../model/sprint")
 let tasksDB = []
 let deletedTasksDB = []
 // NOTE: testing use
-admin = {
+let admin = {
     id: 0, 
     memberFirstName: "",
     memberMiddleName: "",
@@ -113,7 +113,7 @@ router.get("/logout", (req, res) => {
     res.clearCookie("userRole");
 
     // Redirect to home or login page after clearing cookies
-    res.redirect("/productBacklog");
+    res.redirect("/");
 });
 
 
