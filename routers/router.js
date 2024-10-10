@@ -10,8 +10,8 @@ let tasksDB = []
 let deletedTasksDB = []
 // NOTE: testing use
 let admin = {
-    id: 0, 
-    memberFirstName: "",
+    id: 1, 
+    memberFirstName: "admin12345",
     memberMiddleName: "",
     memberLastName: "admin",
     memberUsername: "admin12345",
