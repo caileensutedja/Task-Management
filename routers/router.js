@@ -9,7 +9,7 @@ const Sprint = require("../model/sprint")
 let tasksDB = []
 let deletedTasksDB = []
 // NOTE: testing use
-admin = {
+let admin = {
     id: 0, 
     memberFirstName: "",
     memberMiddleName: "",
@@ -20,16 +20,6 @@ admin = {
     isAdmin: true
 }
 
-newMember = {
-    id: 1, 
-    memberFirstName: "sam",
-    memberMiddleName: "",
-    memberLastName: "sam",
-    memberUsername: "sam",
-    memberEmail: "sam@gmail.com",
-    memberPassword: "12345",
-    isAdmin: false
-};
 let members = [admin]
 let archivedTaskDB = []
 
