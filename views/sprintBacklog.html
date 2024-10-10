@@ -73,20 +73,20 @@
                             <th>Sprint Status</th>
                             <td><%= sprints[i].sprintStatus%></td>
                         </tr>
-                                            <tr>
-                        <% members = sprints[i].assignMember %>
-                        <% if (Array.isArray(members)) { %>
-                            <th rowspan="<%= members.length + 1 %>">Members</th>
-                                <% for(let i = 0; i <members.length; i++) { %>
-                                    <tr>
-                                        <td value="<%= members[i] %>"><%= members[i] %></td>
-                                    </tr>
-                                <% } %>
-                        <% } else { %> 
-                            <th>Members</th>
-                            <td value="<%= members %>"><%= members %></td>
-                        <% } %>          
-                    </tr>
+                        <tr>
+                            <% members = sprints[i].assignMember %>
+                            <% if (Array.isArray(members)) { %>
+                                <th rowspan="<%= members.length + 1 %>">Members</th>
+                                    <% for(let i = 0; i <members.length; i++) { %>
+                                        <tr>
+                                            <td value="<%= members[i] %>"><%= members[i] %></td>
+                                        </tr>
+                                    <% } %>
+                            <% } else { %> 
+                                <th>Members</th>
+                                <td value="<%= members %>"><%= members %></td>
+                            <% } %>          
+                        </tr>
 
                     </table>
                 </form>

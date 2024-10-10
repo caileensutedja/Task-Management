@@ -257,14 +257,21 @@ router.get("/addSprint", (req, res) => {
 
 router.post('/addSprint', function (req, res) {
     let reqBody = req.body;
+    let selectedMembers = [];
+    let assignMembers = Array.isArray(reqBody.assignMember) ? reqBody.assignMember : [reqBody.assignMember];
+    console.log(reqBody);
+    for (let i = 0; i < assignMembers.length; i++) {
+        if (assignMembers[i]) {
+            selectedMembers.push(assignMembers[i]);
+        }
+    }
 
 	let newSprint = new Sprint(
         reqBody.sprintName,
         reqBody.sprintStartDate,
         reqBody.sprintEndDate,
         reqBody.sprintStatus,
-        reqBody.assignMember);
-
+        selectedMembers);
     
     sprintsDB.push(newSprint);
 
