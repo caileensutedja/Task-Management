@@ -97,7 +97,13 @@ router.post("/login", (req, res) => {
     // Check if member exists and password matches
     if (member && member.memberPassword === password) {
         res.cookie('isLoggedIn', true, { httpOnly: true }); // Set cookie for logged in status
-        res.cookie('userRole', 'admin', { httpOnly: true }); // Set cookie for user role
+
+        if (username == "admin12345") {
+            res.cookie('userRole', 'admin', { httpOnly: true }); // Set cookie for user role
+        } else {
+            res.cookie('userRole', 'customer', { httpOnly: true }); // Set cookie for user role
+        }
+        
 
         res.redirect("/productBacklog"); 
     } else {
