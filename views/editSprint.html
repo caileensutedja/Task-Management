@@ -17,19 +17,14 @@
             </a>
         </div>
         <div class="middle-section">
-            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
-                <% if (userRole === 'admin') { %>
-                    <!-- Admin-specific pages -->
-                    <a href="productBacklog">Product Backlog</a>
-                    <a href="sprintBacklog">Sprint Backlog</a>
-                    <a href="addTask">Add Task</a>
-                    <a href="recycleBin">Recycle Bin</a>
-                    <a href="archivedTasks">Archive</a>
+            <a href="productBacklog">Product Backlog</a>
+            <a href="sprintBacklog">Sprint Backlog</a>
+            <a href="addTask">Add Task</a>
+            <a href="recycleBin">Recycle Bin</a>
+            <a href="archivedTasks">Archive</a>
 
-                <% } else { %>
-                    <!-- Member-specific pages -->
-                    <a href="/myTasks">My Tasks</a>
-                <% } %>
+            <% if (userRole === 'admin') { %>
+                <a href="admin">Admin</a>
             <% } %>
         </div>
         <div class="right-section">
@@ -75,13 +70,10 @@
             </select>
         </div>
 
-        <div class="form-group">
+        <div>
             <label for="assignMember" class="sub_title">Assign Member</label>
-            <select id="assignMember" name="assignMember" required>
-                <% members.forEach(member => { %>
-                    <option value="<%= member.memberFirstName %>" <%= member.memberFirstName === sprint.assignMember ? 'selected' : '' %>><%= member.memberFirstName %></option>
-                <% }) %>
-            </select>
+            <ul id="assignMember" name="assignMember" required>
+            </ul>
         </div>
 
         <div class="add_button">
@@ -91,6 +83,35 @@
     </form>
 
     <script>
+        window.onload = function () {
+            // Fetch members from the server
+            fetch("/members")
+                .then(response => response.json())
+                .then(data => {
+                    const memberSelect = document.getElementById("assignMember");
+                    // Populate the dropdown with members
+                    data.forEach(member => {
+                        const span = document.createElement("div");
+                        const listElement = document.createElement("li");
+                        const option = document.createElement("input"); // Parse sprint JSON string
+                        option.type = "checkbox";
+                        option.id = "member";
+                        option.value = member.memberFirstName;
+                        option.className = "list-input";
+                        const label = document.createElement("label");
+                        label.innerHTML = member.memberFirstName;
+                        label.htmlFor = option.id;
+                        span.className = "inline";
+
+                        label.appendChild(option);
+                        span.appendChild(label);
+                        listElement.appendChild(span);
+                        listElement.style.listStyle = "none";
+                        memberSelect.appendChild(listElement);
+                    });
+                })
+                .catch(error => console.error("Error fetching members:", error));
+        };
         function clearEditing() {
             history.back();
         }

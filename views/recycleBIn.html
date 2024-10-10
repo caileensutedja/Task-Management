@@ -18,19 +18,14 @@
             </a>
         </div>
         <div class="middle-section">
-            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
-                <% if (userRole === 'admin') { %>
-                    <!-- Admin-specific pages -->
-                    <a href="productBacklog">Product Backlog</a>
-                    <a href="sprintBacklog">Sprint Backlog</a>
-                    <a href="addTask">Add Task</a>
-                    <a href="recycleBin">Recycle Bin</a>
-                    <a href="archivedTasks">Archive</a>
+            <a href="productBacklog">Product Backlog</a>
+            <a href="sprintBacklog">Sprint Backlog</a>
+            <a href="addTask">Add Task</a>
+            <a href="recycleBin">Recycle Bin</a>
+            <a href="archivedTasks">Archive</a>
 
-                <% } else { %>
-                    <!-- Member-specific pages -->
-                    <a href="/myTasks">My Tasks</a>
-                <% } %>
+            <% if (userRole === 'admin') { %>
+                <a href="admin">Admin</a>
             <% } %>
         </div>
         <div class="right-section">
