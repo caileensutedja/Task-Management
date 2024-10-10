@@ -115,6 +115,16 @@
         function clearEditing() {
             history.back();
         }
+        // Validating the start and end dates
+        document.querySelector('form').addEventListener('submit', function(event) {
+            const startDate = new Date(document.getElementById('sprintStartDate').value);
+            const endDate = new Date(document.getElementById('sprintEndDate').value);
+
+            if (endDate <= startDate) {
+                alert("Sprint end date must be after the Sprint start date.");
+                event.preventDefault(); // Prevent form submission
+            }
+        });
     </script>
 
     </body>
