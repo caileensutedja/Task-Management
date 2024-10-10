@@ -8,6 +8,7 @@ class Task{
         this.storyPoints = storyPoints;
         this.sprint = null;
         this.sprintColumn = null;
+        this.timeSpent = parseInt(0);
     }
 }
 

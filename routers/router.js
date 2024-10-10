@@ -8,23 +8,36 @@ const Sprint = require("../model/sprint")
 // local task database
 let tasksDB = []
 let deletedTasksDB = []
-let members = []
+// NOTE: testing use
+newMember = {
+    id: 1, 
+    memberFirstName: "sam",
+    memberMiddleName: "",
+    memberLastName: "sam",
+    memberUsername: "sam",
+    memberEmail: "sam@gmail.com",
+    memberPassword: "12345",
+    isAdmin: false
+};
+let members = [newMember]
 let archivedTaskDB = []
-var currentEditingTaskName;
 
 router.use(bodyParser.json())
 let sprintsDB = []
 
 router.get("/productBacklog", (req, res) => {
-    res.render("productBacklog.html", { tasks: tasksDB, member: members});
+    res.render('productBacklog.html', {
+        tasks: tasksDB,
+        member: members,
+    });
 });
 
 router.get("/sprintBacklog", (req, res) => {
-    res.render("sprintBacklog.html", { sprints: sprintsDB});
+    res.render("sprintBacklog.html", { sprints: sprintsDB, member: members});
 });
 
 router.get("/sprintBoard", (req, res) => {
-    res.render("sprintBoard.html");
+    res.render("sprintBoard.html", { sprints: sprintsDB, member: members});
 });
 
 router.get("/admin", (req, res) => {
@@ -74,6 +87,33 @@ router.post("/editTask", (req, res) => {
 router.get("/login", (req, res) => {
     res.render("login.html");
 });
+
+router.post("/login", (req, res) => {
+    const { email, password } = req.body;
+
+    const member = members.find(m => m.memberEmail === email);
+
+    // Check if member exists and password matches
+    if (member && member.memberPassword === password) {
+        res.cookie('isLoggedIn', true, { httpOnly: true }); // Set cookie for logged in status
+        res.cookie('userRole', 'admin', { httpOnly: true }); // Set cookie for user role
+
+        res.redirect("/productBacklog"); 
+    } else {
+        // Authentication failed
+        res.render("login.html", { error: "Invalid email or password." });
+    }
+});
+
+router.get("/logout", (req, res) => {
+    // Clear cookies related to login state
+    res.clearCookie("isLoggedIn");
+    res.clearCookie("userRole");
+
+    // Redirect to home or login page after clearing cookies
+    res.redirect("/productBacklog");
+});
+
 
 router.get("/signup", (req, res) => {
     res.render("signup.html");
@@ -175,7 +215,8 @@ router.post("/add-member", (req, res) => {
         memberLastName: newMemberLastName,
         memberUsername: newMemberFirstName,
         memberEmail: newMemberEmail,
-        memberPassword: newMemberPassword
+        memberPassword: newMemberPassword,
+        isAdmin: false
     };
     members.push(newMember);
     res.redirect("/admin");
@@ -199,7 +240,7 @@ router.post("/reset-password", (req, res) => {
 
 //add Sprint
 router.get("/addSprint", (req, res) => {
-    res.render("addSprint.html");
+    res.render("addSprint.html", { sprints: sprintsDB, member: members});
 });
 
 router.post('/addSprint', function (req, res) {
@@ -301,10 +342,7 @@ router.post("/sprintBoard", (req, res) => {
         }
     }
     console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
-    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
-
-    
-    
+    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks,member: members }); // information to be passed through here, change the inside stuff in {}  
 });
 
 router.post("/directToAddToSprint", (req, res) => {
@@ -326,7 +364,15 @@ router.post("/addToSprint", (req, res) => {
         }
 
     }
-    res.redirect("/productBacklog");
+    res.redirect("/sprintBacklog");
 });
+
+router.post("/updateTimeSpent", (req, res) => {
+    let newHours = req.body.memberHours;
+    let taskName = req.body.taskName;
+    const task = tasksDB.find(t => t.taskName === taskName);
+    task.timeSpent += parseInt(newHours);
+    res.redirect("/sprintBoard")
+})
 
 module.exports = router;

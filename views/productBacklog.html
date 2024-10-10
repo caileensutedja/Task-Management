@@ -23,9 +23,27 @@
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
             <a href="archivedTasks">Archive</a>
+
+            <% if (userRole === 'admin') { %>
+                <a href="admin">Admin</a>
+            <% } else { %>
+                <!-- Member-specific pages -->
+                <!-- NOTE: not sure -->
+                <a href="myTasks">My Tasks</a>
+            <% } %>
+
+            
+
+            
         </div>
         <div class="right-section">
-            <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <% if (isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <!-- Show a logout button if the user is logged in -->
+                <button class="logout-button"><a href="/logout" style="color: white">Log Out</a></button>
+            <% } else { %>
+                <!-- Show login if user is not logged in -->
+                <button class="login-button"><a href="/login" style="color: white">Log In</a></button>
+            <% } %>
         </div>
     </div>
 
@@ -78,7 +96,8 @@
                 </tr>
                 <tr>
                     <th>Member</th>
-                    <td><%= member[tasks[i].assignMember - 1].memberUsername %></td>
+                    <td><%= tasks[i].assignMember %></td>
+                    
                 </tr>
                 <tr>
                     <th>Description</th>
