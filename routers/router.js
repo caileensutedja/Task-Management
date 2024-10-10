@@ -10,8 +10,8 @@ let tasksDB = []
 let deletedTasksDB = []
 // NOTE: testing use
 let admin = {
-    id: 0, 
-    memberFirstName: "",
+    id: 1, 
+    memberFirstName: "admin12345",
     memberMiddleName: "",
     memberLastName: "admin",
     memberUsername: "admin12345",
@@ -22,6 +22,30 @@ let admin = {
 
 let members = [admin]
 let archivedTaskDB = []
+
+//TESTING STUFF REMEMBER TO REMOVE
+// Create a new task instance for testing
+const newTask = new Task('test', 'User story', 'Urgent', '1', 'Development', undefined);
+const newMember = {
+    id: members.length + 1, 
+    memberFirstName: 'abbie',
+    memberMiddleName: 'j',
+    memberLastName: 'smith',
+    memberUsername: 'abbie',
+    memberEmail: 'abby@gmail.com',
+    memberPassword: 's'
+};
+
+// Insert the task into the database list
+tasksDB.push(newTask);
+members.push(newMember);
+
+console.log('Task added to the database:', tasksDB);
+console.log('Member added to the database:', members);
+
+
+//TESTING STUFF END REMEMBER TO REMOVE
+
 
 router.use(bodyParser.json())
 let sprintsDB = []
