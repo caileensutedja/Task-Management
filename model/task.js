@@ -1,7 +1,8 @@
 class Task{
-    constructor(taskName, taskType, priority, assignMember, description, storyPoints){
+    constructor(taskName, taskType, tag, priority, assignMember, description, storyPoints){
         this.taskName = taskName;
         this.taskType = taskType;
+        this.tag = tag;
         this.priority = priority;
         this.assignMember = assignMember;
         this.description = description;

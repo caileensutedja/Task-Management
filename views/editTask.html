@@ -59,6 +59,22 @@
         </div>
 
         <div class="form-group">
+            <label for="tag" class="sub_title">Tag</label>
+            <select name="tag" required>
+                <option value="High Priority" <%= task.tag === 'High Priority' ? 'selected' : '' %>>High Priority</option>
+                <option value="Low Priority" <%= task.tag === 'Low Priority' ? 'selected' : '' %>>Low Priority</option>
+                <option value="Recent" <%= task.tag === 'Recent' ? 'selected' : '' %>>Recent</option>
+                <option value="Front End" <%= task.tag === 'Front End' ? 'selected' : '' %>>Front End</option>
+                <option value="Back End" <%= task.tag === 'Back End' ? 'selected' : '' %>>Back End</option>
+                <option value="API" <%= task.tag === 'API' ? 'selected' : '' %>>API</option>
+                <option value="Database" <%= task.tag === 'Database' ? 'selected' : '' %>>Database</option>
+                <option value="Framework" <%= task.tag === 'Framework' ? 'selected' : '' %>>Framework</option>
+                <option value="UI/UX" <%= task.tag === 'UI/UX' ? 'selected' : '' %>>UI/UX</option>
+                <option value="Testing" <%= task.tag === 'Testing' ? 'selected' : '' %>>Testing</option>
+            </select>
+        </div>
+
+        <div class="form-group">
             <label for="priority" class="sub_title">Priority</label>
             <select id="priority" name="priority" required>
                 <option value="Urgent" <%= task.priority === 'Urgent' ? 'selected' : '' %>>Urgent</option>
