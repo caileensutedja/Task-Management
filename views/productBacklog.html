@@ -84,12 +84,10 @@
                     <th>Task Type</th>
                     <td><%= tasks[i].taskType %></td>
                 </tr>
-
                 <tr>
                     <th>Tag</th>
                     <td><%= tasks[i].tag %></td>
                 </tr>
-
                 <tr>
                     <th>Description</th>
                     <td><%= tasks[i].description %></td>
@@ -98,7 +96,9 @@
                     <th>Member</th>
                     <td><%= member[tasks[i].assignMember - 1].memberUsername %></td>
                 </tr>
-                
+                <tr>
+                    <td><span class="story-points" title="Story Points"><%= tasks[i].storyPoints %></span></td>
+                </tr>
                 <tr>
                     <td>
                         <form action="/deleteTask" method="POST" class="inline-form">
@@ -127,7 +127,7 @@
                 </tr>
             </table>
         <% } %>
-    </div>
+    </div>    
 
     <script>
         // Make sure the DOM is fully loaded before running the script
