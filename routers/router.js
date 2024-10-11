@@ -23,9 +23,20 @@ let admin = {
 let members = [admin]
 let archivedTaskDB = []
 
+router.use(bodyParser.json())
+let sprintsDB = []
+
+
 //TESTING STUFF REMEMBER TO REMOVE
 // Create a new task instance for testing
-const newTask = new Task('test', 'User story', 'API', 'Urgent', '1', 'Development', undefined);
+const newTask = new Task('test', 'User story', 'API', 'Urgent', '1', 'Development', '3',);
+const newSprint = new Sprint(
+    'Sprint 1',                          // sprintName
+    new Date(2023, 9, 12),               // sprintStartDate (Oct 12, 2023)
+    new Date(2023, 9, 26),               // sprintEndDate (Oct 26, 2023)
+    'In Progress',                       // sprintStatus
+    ['admin12345', 'developer5678']       // assignMember (array of members)
+);
 const newMember = {
     id: members.length + 1, 
     memberFirstName: 'abbie',
@@ -36,19 +47,21 @@ const newMember = {
     memberPassword: 's'
 };
 
+// Add the new sprint to the sprintsDB array
+sprintsDB.push(newSprint);
 // Insert the task into the database list
 tasksDB.push(newTask);
 members.push(newMember);
 
+// console.log(`Sprint ${sprintName} created successfully.`);
 console.log('Task added to the database:', tasksDB);
 console.log('Member added to the database:', members);
 
 
+
+
 //TESTING STUFF END REMEMBER TO REMOVE
 
-
-router.use(bodyParser.json())
-let sprintsDB = []
 
 router.get("/productBacklog", (req, res) => {
     res.render('productBacklog.html', {
