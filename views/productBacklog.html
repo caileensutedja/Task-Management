@@ -103,7 +103,7 @@
                     <td>
                         <form action="/deleteTask" method="POST" class="inline-form">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                            <button type="submit" class="delete-btn"><i class="bi bi-trash"></i></button>
+                            <button type="submit" class="delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
                         </form>
                     </td>
                     <td>
@@ -121,7 +121,7 @@
                     <td>
                         <form action="/archiveTask" method="POST" class="inline-form">
                             <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                            <button type="submit" class="archive-btn"><i class="bi bi-archive"></i></button>
+                            <button type="submit" class="archive-btn" title="Archive"><i class="bi bi-archive"></i></button>
                         </form>
                     </td>
                 </tr>

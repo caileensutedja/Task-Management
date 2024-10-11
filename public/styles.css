@@ -277,6 +277,20 @@ img {
     border-color: #40aeff;
 }
 
+.icon:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%; /* Position above the icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+    z-index: 1;
+}
+
 
 
 /* login and admin css */
