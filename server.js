@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const ejs = require("ejs");
 
+const cookieParser = require('cookie-parser');
 
 let router = require("./routers/router");
 
@@ -10,6 +11,15 @@ const PUBLIC_PATH = path.join(__dirname, "public");
 let app = express();
 
 const PORT_NUMBER = 8888;
+
+app.use(cookieParser());
+
+app.use((req, res, next) => {
+    res.locals.isLoggedIn = req.cookies.isLoggedIn || false; // Default to false if not logged in
+    res.locals.userRole = req.cookies.userRole || 'guest';   // Default to 'guest' if no role
+
+    next(); // Move on to the next middleware or route handler
+});
 
 app.use(express.static("node_modules/bootstrap/dist/css"));
 app.use(express.static(PUBLIC_PATH));
@@ -33,7 +43,7 @@ app.listen(PORT_NUMBER, () => {
  * @param {Object} res - The response object.
  */
 app.get('', function (req, res) {
-    res.sendFile(path.join(VIEWS_PATH, "index.html"));
+    res.sendFile(path.join(VIEWS_PATH, "login.html"));
 });
 
 app.get('/styles.css', function (req, res) {

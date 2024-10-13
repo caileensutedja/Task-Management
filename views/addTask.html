@@ -23,9 +23,19 @@
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
             <a href="archivedTasks">Archive</a>
+
+            <% if (userRole === 'admin') { %>
+                <a href="admin">Admin</a>
+            <% } %>
         </div>
         <div class="right-section">
-            <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <!-- Show a logout button if the user is logged in -->
+                <button class="logout-button"><a href="/logout" style="color: white">Log Out</a></button>
+            <% } else { %>
+                <!-- Show login if user is not logged in -->
+                <button class="login-button"><a href="/login" style="color: white">Log In</a></button>
+            <% } %>
         </div>
     </div>
 
@@ -47,6 +57,22 @@
                     <select name="taskType" required>
                         <option value="User story">User story</option>
                         <option value="Bug">Bug</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tag" class="sub_title">Tag</label>
+                    <select name="tag" required>
+                        <option value="High Priority">High Priority</option>
+                        <option value="Low Priority">Low Priority</option>
+                        <option value="Recent">Recent</option>
+                        <option value="Front End">Front End</option>
+                        <option value="Back End">Back End</option>
+                        <option value="API">API</option>
+                        <option value="Database">Database</option>
+                        <option value="Framework">Framework</option>
+                        <option value="UI/UX">UI/UX</option>
+                        <option value="Testing">Testing</option>
                     </select>
                 </div>
 
@@ -104,7 +130,7 @@
             </form>
 
             <div class = "button">
-                <button>Cancel</button>
+                <button onClick="history.back()">Cancel</button>
             </div>
 
         </div>

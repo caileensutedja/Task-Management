@@ -8,23 +8,74 @@ const Sprint = require("../model/sprint")
 // local task database
 let tasksDB = []
 let deletedTasksDB = []
-let members = []
+// NOTE: testing use
+let admin = {
+    id: 1, 
+    memberFirstName: "admin12345",
+    memberMiddleName: "",
+    memberLastName: "admin",
+    memberUsername: "admin12345",
+    memberEmail: "admin@gmail.com",
+    memberPassword: "12345",
+    isAdmin: true
+}
+
+let members = [admin]
 let archivedTaskDB = []
-var currentEditingTaskName;
 
 router.use(bodyParser.json())
 let sprintsDB = []
 
+
+//TESTING STUFF REMEMBER TO REMOVE
+// Create a new task instance for testing
+const newTask = new Task('test', 'User story', 'API', 'Urgent', '1', 'Development', '3',);
+const newSprint = new Sprint(
+    'Sprint 1',                          // sprintName
+    new Date(2023, 9, 12),               // sprintStartDate (Oct 12, 2023)
+    new Date(2023, 9, 26),               // sprintEndDate (Oct 26, 2023)
+    'In Progress',                       // sprintStatus
+    ['admin12345', 'developer5678']       // assignMember (array of members)
+);
+const newMember = {
+    id: members.length + 1, 
+    memberFirstName: 'abbie',
+    memberMiddleName: 'j',
+    memberLastName: 'smith',
+    memberUsername: 'abbie',
+    memberEmail: 'abby@gmail.com',
+    memberPassword: 's'
+};
+
+// Add the new sprint to the sprintsDB array
+sprintsDB.push(newSprint);
+// Insert the task into the database list
+tasksDB.push(newTask);
+members.push(newMember);
+
+// console.log(`Sprint ${sprintName} created successfully.`);
+console.log('Task added to the database:', tasksDB);
+console.log('Member added to the database:', members);
+
+
+
+
+//TESTING STUFF END REMEMBER TO REMOVE
+
+
 router.get("/productBacklog", (req, res) => {
-    res.render("productBacklog.html", { tasks: tasksDB, member: members});
+    res.render('productBacklog.html', {
+        tasks: tasksDB,
+        member: members,
+    });
 });
 
 router.get("/sprintBacklog", (req, res) => {
-    res.render("sprintBacklog.html", { sprints: sprintsDB});
+    res.render("sprintBacklog.html", { sprints: sprintsDB, member: members});
 });
 
 router.get("/sprintBoard", (req, res) => {
-    res.render("sprintBoard.html");
+    res.render("sprintBoard.html", { sprints: sprintsDB, member: members});
 });
 
 router.get("/admin", (req, res) => {
@@ -54,11 +105,12 @@ router.get("/editTask", (req, res) => {
 
 // Route to handle the form submission and update the task
 router.post("/editTask", (req, res) => {
-    const { originalTaskName, taskName, taskType, priority, assignMember, description, status, storyPoints } = req.body;
+    const { originalTaskName, taskName, taskType, tag, priority, assignMember, description, status, storyPoints } = req.body;
     const task = tasksDB.find(t => t.taskName === originalTaskName);
     if (task) {
         task.taskName = taskName;
         task.taskType = taskType;
+        task.tag = tag;
         task.priority = priority;
         task.assignMember = assignMember;
         task.description = description;
@@ -70,10 +122,43 @@ router.post("/editTask", (req, res) => {
     }
 });
 
-
 router.get("/login", (req, res) => {
     res.render("login.html");
 });
+
+router.post("/login", (req, res) => {
+    const { username, password } = req.body;
+
+    const member = members.find(m => m.memberUsername === username);
+
+    // Check if member exists and password matches
+    if (member && member.memberPassword === password) {
+        res.cookie('isLoggedIn', true, { httpOnly: true }); // Set cookie for logged in status
+
+        if (username == "admin12345") {
+            res.cookie('userRole', 'admin', { httpOnly: true }); // Set cookie for user role
+        } else {
+            res.cookie('userRole', 'customer', { httpOnly: true }); // Set cookie for user role
+        }
+        
+
+        res.redirect("/productBacklog"); 
+    } else {
+        // Authentication failed
+        const error = "Invalid credentials"; // Example error
+        res.redirect(`/?error=${encodeURIComponent(error)}`);
+    }
+});
+
+router.get("/logout", (req, res) => {
+    // Clear cookies related to login state
+    res.clearCookie("isLoggedIn");
+    res.clearCookie("userRole");
+
+    // Redirect to home or login page after clearing cookies
+    res.redirect("/");
+});
+
 
 router.get("/signup", (req, res) => {
     res.render("signup.html");
@@ -90,6 +175,7 @@ router.post('/addTask', function (req, res) {
 	let newTask = new Task(
         reqBody.taskName, 
         reqBody.taskType, 
+        reqBody.tag, 
         reqBody.priority, 
         reqBody.assignMember, 
         reqBody.description, 
@@ -175,7 +261,8 @@ router.post("/add-member", (req, res) => {
         memberLastName: newMemberLastName,
         memberUsername: newMemberFirstName,
         memberEmail: newMemberEmail,
-        memberPassword: newMemberPassword
+        memberPassword: newMemberPassword,
+        isAdmin: false
     };
     members.push(newMember);
     res.redirect("/admin");
@@ -199,19 +286,26 @@ router.post("/reset-password", (req, res) => {
 
 //add Sprint
 router.get("/addSprint", (req, res) => {
-    res.render("addSprint.html");
+    res.render("addSprint.html", { sprints: sprintsDB, member: members});
 });
 
 router.post('/addSprint', function (req, res) {
     let reqBody = req.body;
+    let selectedMembers = [];
+    let assignMembers = Array.isArray(reqBody.assignMember) ? reqBody.assignMember : [reqBody.assignMember];
+    console.log(reqBody);
+    for (let i = 0; i < assignMembers.length; i++) {
+        if (assignMembers[i]) {
+            selectedMembers.push(assignMembers[i]);
+        }
+    }
 
 	let newSprint = new Sprint(
         reqBody.sprintName,
         reqBody.sprintStartDate,
         reqBody.sprintEndDate,
         reqBody.sprintStatus,
-        reqBody.assignMember);
-
+        selectedMembers);
     
     sprintsDB.push(newSprint);
 
@@ -220,18 +314,52 @@ router.post('/addSprint', function (req, res) {
 	res.redirect("/sprintBacklog");
 })
 
+router.get("/editSprint", (req, res) => {
+    const { sprintName } = req.query; 
+    console.log('Received sprintName:', sprintName);
+
+    const sprint = sprintsDB.find(s => s.sprintName === sprintName); 
+
+    if (sprint) {
+        console.log('Sprint found:', sprint); // Debugging line
+        res.render("editSprint.html", { sprint, members }); 
+    } else {
+        console.log('Sprint not found'); // Debugging line
+        res.status(404).send('Sprint not found'); 
+    }
+});
+
+router.post("/editSprint", (req, res) => {
+    const { originalSprintName, sprintName, sprintStartDate, sprintEndDate, sprintStatus, assignMember } = req.body;
+
+    // Find the original sprint in the database
+    const sprint = sprintsDB.find(s => s.sprintName === originalSprintName);
+
+    if (sprint) {
+        sprint.sprintName = sprintName;
+        sprint.sprintStartDate = sprintStartDate;
+        sprint.sprintEndDate = sprintEndDate;
+        sprint.sprintStatus = sprintStatus;
+        sprint.assignMember = assignMember;
+
+        res.redirect("/sprintBacklog"); 
+    } else {
+        res.status(404).send('Sprint not found'); 
+    }
+});
 router.post("/deleteSprint", function (req, res) {
     let sprintName = req.body.sprintName;
-    console.log('Sprint to delete:', sprintName);
+    console.log('Sprint to delete forever:', sprintName);
 
+    // Assuming you have a similar data structure for sprints
     for (let i = 0; i < sprintsDB.length; i++) {
-		if (sprintsDB[i].sprintName === sprintName) {
-            // deletedTasksDB.push(tasksDB[i])
-			sprintsDB.splice(i, 1);
-			break;
-		}
+        if (sprintsDB[i].sprintName === sprintName) {
+            sprintsDB.splice(i, 1); // Remove the sprint permanently
+            break;
+        }
     }
-	res.redirect("/sprintBacklog");
+    // Redirect back to the sprint backlog page after deletion
+    res.redirect("/sprintBacklog");
 });
 
 router.post("/sprintBoard", (req, res) => {
@@ -267,11 +395,9 @@ router.post("/sprintBoard", (req, res) => {
         }
     }
     console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
-    res.render("sprintBoard.html", { sprintTasks,backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
 
+    res.render("sprintBoard.html", { sprintTasks,backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
     
-    
-});
 
 router.post("/directToAddToSprint", (req, res) => {
     let taskName = req.body.taskName;
@@ -292,13 +418,23 @@ router.post("/addToSprint", (req, res) => {
         }
 
     }
-    res.redirect("/productBacklog");
+    res.redirect("/sprintBacklog");
 });
+
 
 router.post("/updateTaskSprintColumn", (req, res) => {
     const { taskName, newColumn } = req.body;
     let task = tasksDB.find(t => t.taskName === taskName);
     task.sprintColumn = newColumn;
 });
+
+router.post("/updateTimeSpent", (req, res) => {
+    let newHours = req.body.memberHours;
+    let taskName = req.body.taskName;
+    const task = tasksDB.find(t => t.taskName === taskName);
+    task.timeSpent += parseInt(newHours);
+    res.redirect("/sprintBoard")
+})
+
 
 module.exports = router;

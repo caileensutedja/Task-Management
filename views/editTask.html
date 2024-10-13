@@ -22,9 +22,19 @@
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
             <a href="archivedTasks">Archive</a>
+
+            <% if (userRole === 'admin') { %>
+                <a href="admin">Admin</a>
+            <% } %>
         </div>
         <div class="right-section">
-            <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <!-- Show a logout button if the user is logged in -->
+                <button class="logout-button"><a href="/logout" style="color: white">Log Out</a></button>
+            <% } else { %>
+                <!-- Show login if user is not logged in -->
+                <button class="login-button"><a href="/login" style="color: white">Log In</a></button>
+            <% } %>
         </div>
     </div>
 
@@ -49,6 +59,22 @@
         </div>
 
         <div class="form-group">
+            <label for="tag" class="sub_title">Tag</label>
+            <select name="tag" required>
+                <option value="High Priority" <%= task.tag === 'High Priority' ? 'selected' : '' %>>High Priority</option>
+                <option value="Low Priority" <%= task.tag === 'Low Priority' ? 'selected' : '' %>>Low Priority</option>
+                <option value="Recent" <%= task.tag === 'Recent' ? 'selected' : '' %>>Recent</option>
+                <option value="Front End" <%= task.tag === 'Front End' ? 'selected' : '' %>>Front End</option>
+                <option value="Back End" <%= task.tag === 'Back End' ? 'selected' : '' %>>Back End</option>
+                <option value="API" <%= task.tag === 'API' ? 'selected' : '' %>>API</option>
+                <option value="Database" <%= task.tag === 'Database' ? 'selected' : '' %>>Database</option>
+                <option value="Framework" <%= task.tag === 'Framework' ? 'selected' : '' %>>Framework</option>
+                <option value="UI/UX" <%= task.tag === 'UI/UX' ? 'selected' : '' %>>UI/UX</option>
+                <option value="Testing" <%= task.tag === 'Testing' ? 'selected' : '' %>>Testing</option>
+            </select>
+        </div>
+
+        <div class="form-group">
             <label for="priority" class="sub_title">Priority</label>
             <select id="priority" name="priority" required>
                 <option value="Urgent" <%= task.priority === 'Urgent' ? 'selected' : '' %>>Urgent</option>
@@ -62,7 +88,7 @@
             <label for="assignMember" class="sub_title">Assign Member</label>
             <select id="assignMember" name="assignMember" required>
                 <% members.forEach(member => { %>
-                    <option value="<%= member.memberFirstName %>" <%= member.memberFirstName === task.assignMember ? 'selected' : '' %>><%= member.memberFirstName %></option>
+                    <option value="<%= member.id %>" <%= member.id === task.assignMember ? 'selected' : '' %>><%= member.memberFirstName %></option>
                 <% }) %>
             </select>
         </div>
