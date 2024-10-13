@@ -4,13 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sprint Board</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">          
 </head>            
 
 
+
+    <script>
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+    
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+    
+        function drop(ev) {
+            ev.preventDefault();
+    
+            var taskName = ev.dataTransfer.getData("text"); 
+            var newColumn = ev.target.closest('.col').getAttribute('data-column'); 
+    
+            fetch("/updateTaskSprintColumn", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    taskName: taskName,
+                    newColumn: newColumn,
+                }),
+            })
+            ev.target.appendChild(document.getElementById(taskName));
+        }
+    </script>
+</head>
 <body>
-    <!--Navigation Bar-->
+    <!-- Navigation Bar -->
     <div class="navbar fixed-top topnav">
         <div class="left-section">
             <a href="/">
@@ -23,24 +55,36 @@
             <a href="addTask">Add Task</a>
             <a href="recycleBin">Recycle Bin</a>
             <a href="archivedTasks">Archive</a>
+
+            <% if (userRole === 'admin') { %>
+                <a href="admin">Admin</a>
+            <% } %>
         </div>
         <div class="right-section">
-            <button class="login-button"><a href="logIn" style="color: white">Log In</a></button>
+            <% if (typeof isLoggedIn !== 'undefined' && isLoggedIn) { %>
+                <!-- Show a logout button if the user is logged in -->
+                <button class="logout-button"><a href="/logout" style="color: white">Log Out</a></button>
+            <% } else { %>
+                <!-- Show login if user is not logged in -->
+                <button class="login-button"><a href="/login" style="color: white">Log In</a></button>
+            <% } %>
         </div>
     </div>
 
-
-    <!--Content here-->
+    <!-- Title -->
     <div class="title">
         <p>Sprint Board</p>
     </div>
-    <div class="container-fluid mt-5 pt-5">   
+
+    <!-- Sprint Columns -->
+    <div class="container-fluid mt-5 pt-5">
         <div class="row">
-            <div class="col">
+            <!-- Backlog Column -->
+            <div class="col" data-column = "BACKLOG" ondrop="drop(event)" ondragover="allowDrop(event)">
                 <h2 class="sub_title">Backlog</h2>
-                <% backlogTasks.forEach(function(task) { %>
+                <% backlogTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box">
+                        <table class="task-box <%= task.priority.toLowerCase() %>" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)" data-tag="<%= task.tag %>">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -50,14 +94,30 @@
                                 <td><%= task.taskType %></td>
                             </tr>
                             <tr>
-                                <th>Story Points</th>
-                                <td><%= task.storyPoints %></td>
+                                <th>Description</th>
+                                <td><%= task.description %></td>
                             </tr>
                             <tr>
-                                <th>Priority</th>
-                                <td><%= task.priority %></td>
+                                <th>Member</th>
+                                <td><%= task.assignMember %></td>
+                                <td id="hoursPlace">Hours: <%= task.timeSpent %></td>
+                                <form action="/updateTimeSpent" method="POST">
+                                    <td>
+                                        <label for="memberHours">Add hrs:</label>
+                                        <input type="number" id="memberHours" name="memberHours" min="1" max="8"/>
+                                        <input type="submit" hidden/>
+                                        <input type="hidden" id="taskName" name="taskName" value="<%= task.taskName %>">
+                                    </td>
+                                </form>
                             </tr>
+                            <td><span class="story-points" title="Story Points"><%= task.storyPoints %></span></td>
                             <tr>
+                                <td>
+                                    <form action="/deleteTask" method="POST" class="inline-form">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
                                 <td>
                                     <form action="/editTask" method="GET">
                                         <input type="hidden" name="taskName" value="<%= task.taskName %>">
@@ -69,12 +129,14 @@
                     </div>
                 <% }); %>
             </div>
-        
-            <div class="col">
+
+            <!-- To Do Column -->
+            <div class="col" data-column = "TODO" ondrop="drop(event)" ondragover="allowDrop(event)">
                 <h2 class="sub_title">To Do</h2>
-                <% todoTasks.forEach(function(task) { %>
+                <% todoTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box">
+                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
+                            <!-- Same structure as Backlog tasks -->
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -103,13 +165,12 @@
                     </div>
                 <% }); %>
             </div>
-        
-    
-            <div class="col">
+
+            <div class="col" data-column = "DOING" ondrop="drop(event)" ondragover="allowDrop(event)">
                 <h2 class="sub_title">Doing</h2>
-                <% doingTasks.forEach(function(task) { %>
+                <% doingTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box">
+                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -133,18 +194,17 @@
                                         <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
                                     </form>
                                 </td>
-                            </tr>
+                            </tr>   
                         </table>
                     </div>
                 <% }); %>
             </div>
-        
-    
-            <div class="col">
+
+            <div class="col" data-column = "DONE" ondrop="drop(event)" ondragover="allowDrop(event)">
                 <h2 class="sub_title">Done</h2>
-                <% doneTasks.forEach(function(task) { %>
+                <% doneTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box">
+                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -173,13 +233,12 @@
                     </div>
                 <% }); %>
             </div>
-        
-    
-            <div class="col">
+
+            <div class="col" data-column = "ARCHIVED" ondrop="drop(event)" ondragover="allowDrop(event)">
                 <h2 class="sub_title">Archived</h2>
-                <% archivedTasks.forEach(function(task) { %>
+                <% archivedTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box">
+                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -207,13 +266,62 @@
                         </table>
                     </div>
                 <% }); %>
-            </div>
-        
-            <div class = "board_button">
-                <a href="sprintBacklog">
-                    <button>Sprint Backlog</button>
-                </a>
             </div>
         </div>
     </div>
+
+    <script>
+        function updateTimeSpent() {
+            let hours = document.getElementById(memberHoursForm).value;
+            let newHours = document.createElement("td");
+            newHours.innerHTML = hours;
+            newHours.id = "hoursPlace";
+            document.getElementById("hoursPlace") = newHours;
+            let task = document.getElementById()
+            task.timeSpent = parseInt(hours);
+            event.preventDefault();
+            console.log(task);
+        }
+
+    </script>
 </body>
+</html>
+
+
+
+
+<!-- <script>
+    function allowDrop(ev) {
+        ev.preventDefault();
+    }
+
+
+    function drag(ev) {
+        ev.dataTransfer.setData("text", ev.target.id);
+        ev.dataTransfer.setData("task", ev.target.caption);
+        console.log({"ev":ev})
+    }
+
+    function drop(ev) {
+        ev.preventDefault();
+
+        var data = ev.dataTransfer.getData("text");
+        console.log({"targetID": data});
+        var theTaskName = ev.dataTransfer.getData("task");
+        console.log({"Task Name": theTaskName});
+        const sprintTasks = <%- JSON.stringify(sprintTasks) %>;
+        console.log({sprintTasks});
+        var task = sprintTasks.find(t => t.taskName === data);
+        console.log({"Task": task});
+        var columnDroppedIn = ev.target.closest('.col').getAttribute('data-column');
+        console.log({"column In": columnDroppedIn});
+
+
+        task.sprintColumn = columnDroppedIn;
+
+
+
+
+        ev.target.appendChild(document.getElementById(data));
+    }
+</script> -->
