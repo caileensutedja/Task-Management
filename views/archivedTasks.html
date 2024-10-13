@@ -41,28 +41,48 @@
 
     <!--Content here-->
         <p class="title">Archive</p>
-
+        <div class="sub-title-grid">
+            <div class="inline-container">
+                <div class="sub_title">
+                    <label for="tagFilter">
+                    <select id="tagFilter" onchange="filterTasks()">
+                        <option value="">Select Tag</option>
+                        <option value="High Priority">High Priority</option>
+                        <option value="Low Priority">Low Priority</option>
+                        <option value="Recent">Recent</option>
+                        <option value="Front End">Front End</option>
+                        <option value="Back End">Back End</option>
+                        <option value="API">API</option>
+                        <option value="Database">Database</option>
+                        <option value="Framework">Framework</option>
+                        <option value="UI/UX">UI/UX</option>
+                        <option value="Testing">Testing</option>
+                    </select>
+                </div>
+            </div>
+        </div>
         <div class="task-grid">
 
-            <% for(let i=0;i<tasks.length;i++){ %>
-
-                <table class="task-box">
-    
+            <% for(let i=0; i<tasks.length; i++){ %>
+                <table class="task-box <%= tasks[i].priority.toLowerCase() %>" data-tag="<%= tasks[i].tag %>">
                     <tr>
                         <th>Task</th>
                         <td><%= tasks[i].taskName %></td>
                     </tr>
                     <tr>
-                        <th>Tag</th>
+                        <th>Task Type</th>
                         <td><%= tasks[i].taskType %></td>
                     </tr>
                     <tr>
-                        <th>Story Points</th>
-                        <td><%= tasks[i].storyPoints %></td>
+                        <th>Tag</th>
+                        <td><%= tasks[i].tag %></td>
                     </tr>
                     <tr>
-                        <th>Priority</th>
-                        <td><%= tasks[i].priority %></td>
+                        <th>Description</th>
+                        <td><%= tasks[i].description %></td>
+                    </tr>
+                    <tr>
+                        <td><span class="story-points" title="Story Points"><%= tasks[i].storyPoints %></span></td>
                     </tr>
                     <tr>
                         <td>
@@ -78,6 +98,35 @@
             <% } %>
 
         </div>
+        <script>
+            // Make sure the DOM is fully loaded before running the script
+            document.addEventListener('DOMContentLoaded', function () {
+                function filterTasks() {
+                    // Get the selected tag from the dropdown
+                    var selectedTag = document.getElementById('tagFilter').value;
+                    console.log("Selected Tag:", selectedTag);
+    
+                    // Get all task tables
+                    var tasks = document.querySelectorAll('.task-box');
+                    console.log("Total tasks:", tasks.length);
+    
+                    // Loop through each task and hide/show based on the selected tag
+                    tasks.forEach(function (task) {
+                        var taskTag = task.getAttribute('data-tag');
+                        console.log("Task Tag:", taskTag);
+    
+                        if (selectedTag === "" || taskTag === selectedTag) {
+                            task.style.display = "";  // Show the task
+                        } else {
+                            task.style.display = "none";  // Hide the task
+                        }
+                    });
+                }
+    
+                // Attach the filterTasks function to the select element
+                document.getElementById('tagFilter').addEventListener('change', filterTasks);
+            });
+        </script>
 
 </body>
     

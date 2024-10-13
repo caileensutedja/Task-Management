@@ -290,6 +290,29 @@ router.post("/sortByPriority", function (req, res) {
     res.redirect("/productBacklog");
 });
 
+// router.post("/sortByPriorityArchive", function (req, res) {
+//     const priorityRank = {
+//         "Urgent": 4,
+//         "Important": 3,
+//         "Medium": 2,
+//         "Low": 1
+//     };    
+//     archivedTaskDB.sort((a, b) => priorityRank[b.priority] - priorityRank[a.priority]);
+//     res.redirect("/archivedTasks");
+// });
+
+// router.post("/sortByPriorityRecycle", function (req, res) {
+//     const priorityRank = {
+//         "Urgent": 4,
+//         "Important": 3,
+//         "Medium": 2,
+//         "Low": 1
+//     };    
+//     deletedTasksDB.sort((a, b) => priorityRank[b.priority] - priorityRank[a.priority]);
+//     res.redirect("/recycleBIn");
+// });
+
+
 // Route to get the current list of members
 router.get("/members", (req, res) => {
     res.json(members); // members as JSON data

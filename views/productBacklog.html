@@ -41,10 +41,17 @@
     <div class="title">
         <p>Product Backlog</p>
     </div>
-
+    <div class="button">
+        <a href="addTask">
+            <button>Add Task</button>
+        </a>
+    </div>
     <div class="sub-title-grid">
         <div class="inline-container">
             <div class="sub_title">
+                <form action="/sortByPriority" method="POST">
+                    <button type="submit" id="sortPriorityButton" >Sort by Priority</button>
+                </form>
                 <label for="tagFilter">
                 <select id="tagFilter" onchange="filterTasks()">
                     <option value="">Select Tag</option>
@@ -59,16 +66,6 @@
                     <option value="UI/UX">UI/UX</option>
                     <option value="Testing">Testing</option>
                 </select>
-            </div>
-            <div class="sub_title">
-                <form action="/sortByPriority" method="POST">
-                    <button type="submit">Sort by Priority</button>
-                </form>
-            </div>
-            <div class="button">
-                <a href="addTask">
-                    <button>Add Task</button>
-                </a>
             </div>
         </div>
     </div>
