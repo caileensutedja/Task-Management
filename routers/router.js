@@ -144,6 +144,54 @@ router.post("/archiveTask", function (req, res) {
 	res.redirect("/productBacklog");
 });
 
+router.post("/restoreArchivedTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to restore:', taskName);
+
+    let taskFound = false;  
+
+    for (let i = 0; i < archivedTaskDB.length; i++) {
+        if (archivedTaskDB[i].taskName === taskName) {
+            tasksDB.push(archivedTaskDB[i]); 
+            archivedTaskDB.splice(i, 1);   
+            taskFound = true;
+            break;
+        }
+    }
+
+    if (taskFound) {
+        console.log('Task restored successfully.');
+    } else {
+        console.log('Task not found in archived tasks.');
+    }
+
+    res.redirect("/productBacklog");
+});
+
+router.post("/restoreBinTask", function (req, res) {
+    let taskName = req.body.taskName;
+    console.log('Task to restore:', taskName);
+
+    let taskFound = false;  
+
+    for (let i = 0; i < deletedTasksDB.length; i++) {
+        if (deletedTasksDB[i].taskName === taskName) {
+            tasksDB.push(deletedTasksDB[i]); 
+            deletedTasksDB.splice(i, 1);    
+            taskFound = true;
+            break;
+        }
+    }
+
+    if (taskFound) {
+        console.log('Task restored successfully.');
+    } else {
+        console.log('Task not found in deleted tasks.');
+    }
+
+    res.redirect("/productBacklog");
+});
+
 // updated product backlog after sorting 
 router.post("/sortByPriority", function (req, res) {
     const priorityRank = {

@@ -54,10 +54,16 @@
                         <th>Priority</th>
                         <td><%= tasks[i].priority %></td>
                     </tr>
+                    <tr>
+                        <td>
+                            <form action="/restoreArchivedTask" method="POST" class="inline-form">
+                                <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                                <button type="submit" class="restore-btn" value="<%= tasks[i].taskName %>">Restore</button>
+                            </form>
+                        </td>
+                    </tr>
     
                 </table>
-    
-                
         
             <% } %>
 

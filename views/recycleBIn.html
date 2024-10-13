@@ -56,12 +56,18 @@
                     </tr>
     
                     <tr>
-                        <th colspan="2" class="delete-button">
+                        <td>
                             <form action="/removeDeletedTask" method="post">
                                 <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
-                                <button type="submit" class="delete-btn"><i class="bi bi-trash" ></i></button>
+                                <button type="submit" class="delete-btn"><i class="bi bi-trash"></i></button>
                             </form>
-                        </th>
+                        </td>
+                        <td>
+                            <form action="/restoreBinTask" method="POST">
+                                <input type="hidden" name="taskName" value="<%= tasks[i].taskName %>">
+                                <button type="submit" class="restorebin-btn">Restore</button>
+                            </form>
+                        </td>
                     </tr>
     
                 </table>
