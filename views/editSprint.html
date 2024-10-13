@@ -102,7 +102,7 @@
                         option.id = member.memberFirstName;
                         option.value = member.memberFirstName;
                         option.className = "list-input";
-                        option.name = "assignMember"
+                        option.name = "assignMember";
                         const label = document.createElement("label");
                         label.innerHTML = member.memberFirstName;
                         label.htmlFor = option.id;
@@ -120,6 +120,29 @@
         function clearEditing() {
             history.back();
         }
+        // Validate member selection
+        document.querySelector('form').addEventListener('submit', function(event) {
+            const checkList = document.querySelectorAll('input.list-input');
+            //const checkList = document.getElementById("assignMember");
+            console.log("wut");
+            console.log(checkList)
+            let atLeastOneChecked = false;
+            checkList.forEach(item => {
+                if (item.checked) {
+                    atLeastOneChecked = true;
+                    // readd the options back so that when user tries again their responses are logged
+                    const hiddenInput = document.createElement('input');
+                    hiddenInput.type = 'hidden';
+                    hiddenInput.name = 'assignMember';
+                    hiddenInput.value = item.value;
+                    this.appendChild(hiddenInput);
+                }
+            })
+            if (atLeastOneChecked === false) {
+                alert("Please select at least one member");
+                event.preventDefault();
+            }
+        });
         // Validating the start and end dates
         document.querySelector('form').addEventListener('submit', function(event) {
             const startDate = new Date(document.getElementById('sprintStartDate').value);
