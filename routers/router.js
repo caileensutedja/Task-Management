@@ -295,4 +295,10 @@ router.post("/addToSprint", (req, res) => {
     res.redirect("/productBacklog");
 });
 
+router.post("/updateTaskSprintColumn", (req, res) => {
+    const { taskName, newColumn } = req.body;
+    let task = tasksDB.find(t => t.taskName === taskName);
+    task.sprintColumn = newColumn;
+});
+
 module.exports = router;

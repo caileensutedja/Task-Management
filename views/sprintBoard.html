@@ -11,28 +11,28 @@
         function allowDrop(ev) {
             ev.preventDefault();
         }
-
-
+    
         function drag(ev) {
             ev.dataTransfer.setData("text", ev.target.id);
-            ev.dataTransfer.setData("task", ev.target.caption);
-            console.log({"ev":ev})
         }
-
+    
         function drop(ev) {
             ev.preventDefault();
-            var data = ev.dataTransfer.getData("text");
-            console.log({"targetID": data});
-            var theTaskName = ev.dataTransfer.getData("task");
-            console.log({"Task Name": theTaskName});
-            const sprintTasks = <%- JSON.stringify(sprintTasks) %>;
-            console.log({sprintTasks});
-            var task = sprintTasks.find(t => t.taskName === data);
-            console.log({"Task": task});
-            var columnDroppedIn = ev.target.closest('.col').getAttribute('data-column');
-            console.log({"column In": columnDroppedIn});
-            task.sprintColumn = columnDroppedIn;
-            ev.target.appendChild(document.getElementById(data));
+    
+            var taskName = ev.dataTransfer.getData("text"); 
+            var newColumn = ev.target.closest('.col').getAttribute('data-column'); 
+    
+            fetch("/updateTaskSprintColumn", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    taskName: taskName,
+                    newColumn: newColumn,
+                }),
+            })
+            ev.target.appendChild(document.getElementById(taskName));
         }
     </script>
 </head>
@@ -163,7 +163,7 @@
                                         <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
                                     </form>
                                 </td>
-                            </tr>->
+                            </tr>   
                         </table>
                     </div>
                 <% }); %>
@@ -242,3 +242,42 @@
 
 </body>
 </html>
+
+
+
+
+<!-- <script>
+    function allowDrop(ev) {
+        ev.preventDefault();
+    }
+
+
+    function drag(ev) {
+        ev.dataTransfer.setData("text", ev.target.id);
+        ev.dataTransfer.setData("task", ev.target.caption);
+        console.log({"ev":ev})
+    }
+
+    function drop(ev) {
+        ev.preventDefault();
+
+        var data = ev.dataTransfer.getData("text");
+        console.log({"targetID": data});
+        var theTaskName = ev.dataTransfer.getData("task");
+        console.log({"Task Name": theTaskName});
+        const sprintTasks = <%- JSON.stringify(sprintTasks) %>;
+        console.log({sprintTasks});
+        var task = sprintTasks.find(t => t.taskName === data);
+        console.log({"Task": task});
+        var columnDroppedIn = ev.target.closest('.col').getAttribute('data-column');
+        console.log({"column In": columnDroppedIn});
+
+
+        task.sprintColumn = columnDroppedIn;
+
+
+
+
+        ev.target.appendChild(document.getElementById(data));
+    }
+</script> -->
