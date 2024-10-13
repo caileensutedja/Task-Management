@@ -395,8 +395,9 @@ router.post("/sprintBoard", (req, res) => {
         }
     }
     console.log({ backlogTasks, todoTasks, doingTasks, doneTasks, archivedTasks });
-    res.render("sprintBoard.html", { backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks,member: members }); // information to be passed through here, change the inside stuff in {}  
-});
+
+    res.render("sprintBoard.html", { sprintTasks,backlogTasks,todoTasks,doingTasks,doneTasks,archivedTasks }); // information to be passed through here, change the inside stuff in {}
+    
 
 router.post("/directToAddToSprint", (req, res) => {
     let taskName = req.body.taskName;
@@ -420,6 +421,13 @@ router.post("/addToSprint", (req, res) => {
     res.redirect("/sprintBacklog");
 });
 
+
+router.post("/updateTaskSprintColumn", (req, res) => {
+    const { taskName, newColumn } = req.body;
+    let task = tasksDB.find(t => t.taskName === taskName);
+    task.sprintColumn = newColumn;
+});
+
 router.post("/updateTimeSpent", (req, res) => {
     let newHours = req.body.memberHours;
     let taskName = req.body.taskName;
@@ -427,5 +435,6 @@ router.post("/updateTimeSpent", (req, res) => {
     task.timeSpent += parseInt(newHours);
     res.redirect("/sprintBoard")
 })
+
 
 module.exports = router;
