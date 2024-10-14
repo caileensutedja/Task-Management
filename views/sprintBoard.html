@@ -135,7 +135,7 @@
                 <h2 class="sub_title">To Do</h2>
                 <% todoTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
+                        <table class="task-box <%= task.priority.toLowerCase() %>" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)" data-tag="<%= task.tag %>">
                             <!-- Same structure as Backlog tasks -->
                             <tr>
                                 <th>Task</th>
@@ -146,14 +146,30 @@
                                 <td><%= task.taskType %></td>
                             </tr>
                             <tr>
-                                <th>Story Points</th>
-                                <td><%= task.storyPoints %></td>
+                                <th>Description</th>
+                                <td><%= task.description %></td>
                             </tr>
                             <tr>
-                                <th>Priority</th>
-                                <td><%= task.priority %></td>
+                                <th>Member</th>
+                                <td><%= task.assignMember %></td>
+                                <td id="hoursPlace">Hours: <%= task.timeSpent %></td>
+                                <form action="/updateTimeSpent" method="POST">
+                                    <td>
+                                        <label for="memberHours">Add hrs:</label>
+                                        <input type="number" id="memberHours" name="memberHours" min="1" max="8"/>
+                                        <input type="submit" hidden/>
+                                        <input type="hidden" id="taskName" name="taskName" value="<%= task.taskName %>">
+                                    </td>
+                                </form>
                             </tr>
+                            <td><span class="story-points" title="Story Points"><%= task.storyPoints %></span></td>
                             <tr>
+                                <td>
+                                    <form action="/deleteTask" method="POST" class="inline-form">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
                                 <td>
                                     <form action="/editTask" method="GET">
                                         <input type="hidden" name="taskName" value="<%= task.taskName %>">
@@ -170,7 +186,7 @@
                 <h2 class="sub_title">Doing</h2>
                 <% doingTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
+                        <table class="task-box <%= task.priority.toLowerCase() %>" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)" data-tag="<%= task.tag %>">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -180,21 +196,37 @@
                                 <td><%= task.taskType %></td>
                             </tr>
                             <tr>
-                                <th>Story Points</th>
-                                <td><%= task.storyPoints %></td>
+                                <th>Description</th>
+                                <td><%= task.description %></td>
                             </tr>
                             <tr>
-                                <th>Priority</th>
-                                <td><%= task.priority %></td>
+                                <th>Member</th>
+                                <td><%= task.assignMember %></td>
+                                <td id="hoursPlace">Hours: <%= task.timeSpent %></td>
+                                <form action="/updateTimeSpent" method="POST">
+                                    <td>
+                                        <label for="memberHours">Add hrs:</label>
+                                        <input type="number" id="memberHours" name="memberHours" min="1" max="8"/>
+                                        <input type="submit" hidden/>
+                                        <input type="hidden" id="taskName" name="taskName" value="<%= task.taskName %>">
+                                    </td>
+                                </form>
                             </tr>
+                            <td><span class="story-points" title="Story Points"><%= task.storyPoints %></span></td>
                             <tr>
+                                <td>
+                                    <form action="/deleteTask" method="POST" class="inline-form">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
                                 <td>
                                     <form action="/editTask" method="GET">
                                         <input type="hidden" name="taskName" value="<%= task.taskName %>">
                                         <button type="submit" class="edit-btn" value="<%= task.taskName %>">Edit Task</button>
                                     </form>
                                 </td>
-                            </tr>   
+                            </tr> 
                         </table>
                     </div>
                 <% }); %>
@@ -204,7 +236,7 @@
                 <h2 class="sub_title">Done</h2>
                 <% doneTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
+                        <table class="task-box <%= task.priority.toLowerCase() %>" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)" data-tag="<%= task.tag %>">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -214,14 +246,30 @@
                                 <td><%= task.taskType %></td>
                             </tr>
                             <tr>
-                                <th>Story Points</th>
-                                <td><%= task.storyPoints %></td>
+                                <th>Description</th>
+                                <td><%= task.description %></td>
                             </tr>
                             <tr>
-                                <th>Priority</th>
-                                <td><%= task.priority %></td>
+                                <th>Member</th>
+                                <td><%= task.assignMember %></td>
+                                <td id="hoursPlace">Hours: <%= task.timeSpent %></td>
+                                <form action="/updateTimeSpent" method="POST">
+                                    <td>
+                                        <label for="memberHours">Add hrs:</label>
+                                        <input type="number" id="memberHours" name="memberHours" min="1" max="8"/>
+                                        <input type="submit" hidden/>
+                                        <input type="hidden" id="taskName" name="taskName" value="<%= task.taskName %>">
+                                    </td>
+                                </form>
                             </tr>
+                            <td><span class="story-points" title="Story Points"><%= task.storyPoints %></span></td>
                             <tr>
+                                <td>
+                                    <form action="/deleteTask" method="POST" class="inline-form">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
                                 <td>
                                     <form action="/editTask" method="GET">
                                         <input type="hidden" name="taskName" value="<%= task.taskName %>">
@@ -238,7 +286,7 @@
                 <h2 class="sub_title">Archived</h2>
                 <% archivedTasks.forEach(function(task, index) { %>
                     <div class="sprint-task-grid">
-                        <table class="task-box" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)">
+                        <table class="task-box <%= task.priority.toLowerCase() %>" id="<%= task.taskName %>" caption="<%= task.taskName %>" draggable="true" ondragstart="drag(event)" data-tag="<%= task.tag %>">
                             <tr>
                                 <th>Task</th>
                                 <td><%= task.taskName %></td>
@@ -248,14 +296,30 @@
                                 <td><%= task.taskType %></td>
                             </tr>
                             <tr>
-                                <th>Story Points</th>
-                                <td><%= task.storyPoints %></td>
+                                <th>Description</th>
+                                <td><%= task.description %></td>
                             </tr>
                             <tr>
-                                <th>Priority</th>
-                                <td><%= task.priority %></td>
+                                <th>Member</th>
+                                <td><%= task.assignMember %></td>
+                                <td id="hoursPlace">Hours: <%= task.timeSpent %></td>
+                                <form action="/updateTimeSpent" method="POST">
+                                    <td>
+                                        <label for="memberHours">Add hrs:</label>
+                                        <input type="number" id="memberHours" name="memberHours" min="1" max="8"/>
+                                        <input type="submit" hidden/>
+                                        <input type="hidden" id="taskName" name="taskName" value="<%= task.taskName %>">
+                                    </td>
+                                </form>
                             </tr>
+                            <td><span class="story-points" title="Story Points"><%= task.storyPoints %></span></td>
                             <tr>
+                                <td>
+                                    <form action="/deleteTask" method="POST" class="inline-form">
+                                        <input type="hidden" name="taskName" value="<%= task.taskName %>">
+                                        <button type="submit" class="delete-btn" title="Delete"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
                                 <td>
                                     <form action="/editTask" method="GET">
                                         <input type="hidden" name="taskName" value="<%= task.taskName %>">
