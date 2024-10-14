@@ -179,7 +179,6 @@ router.post('/addTask', function (req, res) {
         reqBody.priority, 
         reqBody.assignMember, 
         reqBody.description, 
-        reqBody.status,
         reqBody.storyPoints);
     
     tasksDB.push(newTask);
